@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Данные и веса (не коммитим: большой объём, воспроизводится скриптами;
+# веса генераторов и обученные модели выложены на Hugging Face — см. README)
+/data/
+data/dataset/
+data/raw/
+weights/
+*.pt
+*.safetensors
+
+# Служебные файлы локальной проверки (не входят в статью и не нужны читателю)
+PROMPT.md
+*.ps1
+
+# Логи и журналы сборки
+*.log
+logs/
+
+# Служебные документы проверки (не часть статьи и не нужны читателю)
+docs/
+
+# Результаты сборки статьи
+*.aux
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.docx
+~$*.docx
+
+# macOS
+.DS_Store
+
+# PyCharm
+.idea/
+
+# Model weights
+*.pth
+*.pth.tar
+*.ckpt
+*.onnx
+
+# Cached features
+*.npy
+*.npz
+*.pkl
+*.joblib
+
+# Archives
+*.zip
+*.7z
+*.rar
+
+# Temporary files
+*.tmp

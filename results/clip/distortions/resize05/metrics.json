@@ -1,0 +1,19 @@
+{
+    "variant": "resize05",
+    "test_images": 199,
+    "roc_auc": 0.7335353535353536,
+    "ap": 0.7801052890833264,
+    "mean_iou": 0.2503045550492535,
+    "mean_f1": 0.3451116781863889,
+    "pixel_ap": 0.3827816817769986,
+    "tpr_at_fpr_1pct": 0.1717171717171717,
+    "fixed_threshold": 0.9886713027954102,
+    "fixed_fpr": 0.02,
+    "fixed_tpr": 0.2828282828282828,
+    "adaptive_threshold": 0.9861319065093994,
+    "adaptive_fpr": 0.02,
+    "adaptive_tpr": 0.32323232323232326,
+    "iou_above_01": 0.6060606060606061,
+    "localized_edits": 99,
+    "skipped_edits": 0
+}

@@ -1,0 +1,16 @@
+{
+  "method": "SigLIP",
+  "excluded_generator": "lama",
+  "train_images": 295,
+  "val_images": 105,
+  "test_images": 104,
+  "best_epoch": 6,
+  "val_iou": 0.15798383626787657,
+  "roc_auc": 0.7307692307692306,
+  "ap": 0.7734777234560731,
+  "mean_iou": 0.27013925585018217,
+  "mean_f1": 0.3675822689237757,
+  "threshold": 0.9912428855895996,
+  "test_fpr": 0.0,
+  "test_tpr": 0.09615384615384616
+}

@@ -1,0 +1,10 @@
+{
+  "expected": 1980,
+  "completed_this_run": 1980,
+  "skipped_existing": 0,
+  "total_saved": 1980,
+  "missing": 0,
+  "errors": 0,
+  "minutes": 6.641536366939545,
+  "peak_gpu_gb": 0.7221002578735352
+}

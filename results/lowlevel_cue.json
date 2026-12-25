@@ -1,0 +1,11 @@
+{
+ "n_pairs": 489,
+ "auc_vis_none": 0.5335,
+ "auc_hf_none": 0.5136,
+ "median_vis_edit_none": 0.878,
+ "median_vis_real_none": 0.768,
+ "auc_vis__jpeg50": 0.5607,
+ "auc_hf__jpeg50": 0.5379,
+ "median_vis_edit__jpeg50": 0.951,
+ "median_vis_real__jpeg50": 0.768
+}

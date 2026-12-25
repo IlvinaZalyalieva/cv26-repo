@@ -1,0 +1,16 @@
+{
+  "method": "CLIP",
+  "excluded_generator": "sd2",
+  "train_images": 445,
+  "val_images": 141,
+  "test_images": 44,
+  "best_epoch": 6,
+  "val_iou": 0.26235875144450826,
+  "roc_auc": 0.7252066115702479,
+  "ap": 0.7819029598835534,
+  "mean_iou": 0.21667704922408063,
+  "mean_f1": 0.30968761912989584,
+  "threshold": 0.9988344311714172,
+  "test_fpr": 0.0,
+  "test_tpr": 0.09090909090909091
+}

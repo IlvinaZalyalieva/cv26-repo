@@ -1,0 +1,19 @@
+{
+    "variant": "jpeg50",
+    "test_images": 199,
+    "roc_auc": 0.7205050505050505,
+    "ap": 0.7661611950012673,
+    "mean_iou": 0.23244836889838563,
+    "mean_f1": 0.32413214414632757,
+    "pixel_ap": 0.3495948385151811,
+    "tpr_at_fpr_1pct": 0.21212121212121213,
+    "fixed_threshold": 0.9886713027954102,
+    "fixed_fpr": 0.02,
+    "fixed_tpr": 0.2828282828282828,
+    "adaptive_threshold": 0.9950110912322998,
+    "adaptive_fpr": 0.0,
+    "adaptive_tpr": 0.08080808080808081,
+    "iou_above_01": 0.5656565656565656,
+    "localized_edits": 99,
+    "skipped_edits": 0
+}

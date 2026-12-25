@@ -49,7 +49,7 @@ LaTeX-исходники по шаблону МИСиС, воспроизвод�
 | Сигнал | Как используется |
 |---|---|
 | плотные признаки CLIP / SigLIP | свёрточный декодер строит карту правки |
-| кросс-модальное рассогласование «область–описание сцены» | training-free признак аномальности (расстояние Махаланобиса) |
+| кросс-модальное рассогласование «область–описание сцены» | признак аномальности без обучения на размеченных правках (расстояние Махаланобиса) |
 | выходы TruFor | внешняя предобученная базовая линия без дообучения |
 | статистики кадра (яркость, градиенты, лапласиан) | случайный лес выбирает порог обнаружения под целевой FPR 1 % |
 
@@ -66,7 +66,7 @@ LaTeX-исходники по шаблону МИСиС, воспроизвод�
   достоверности TruFor (сцена 1503).
 - `fig4_bootstrap.png` — разность IoU между CLIP+A7 и CLIP для малых правок с 95 % бутстреп-интервалами.
 
-Все числовые протоколы (метрики по прогонам, per-image CSV/JSON) лежат в `results/`.
+Все числовые протоколы (метрики по прогонам, CSV/JSON с результатами по изображениям) лежат в `results/`.
 
 ## Структура репозитория
 
@@ -103,16 +103,25 @@ bash tools/build_pdf.sh      # → article.pdf  (нужен tectonic или xela
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python src/data/download_models.py   # веса генераторов (~4,5 ГБ)
+.venv/bin/python src/data/download_models.py   # веса генераторов правок (~4,5 ГБ)
 bash tools/build_dataset_all.sh                # сборка набора partialgen-cv26
+
+# внешняя базовая линия TruFor: клонировать репозиторий и скачать веса
+git clone https://github.com/grip-unina/TruFor third_party/TruFor
+#   файл весов trufor.pth.tar положить в third_party/TruFor/weights/
+export TRUFOR_DIR="$PWD/third_party/TruFor"
+.venv/bin/python src/extract_trufor.py         # извлечение карт локализации TruFor
+.venv/bin/python src/test_trufor.py            # оценка TruFor на наборе
+
 .venv/bin/python src/train_clip.py             # декодер на CLIP
 .venv/bin/python src/train_siglip.py           # декодер на SigLIP
-.venv/bin/python src/test_trufor.py            # внешняя базовая линия TruFor
 ```
 
-Обучение декодеров — на NVIDIA RTX 2060 SUPER, вывод — на Apple Silicon (MPS), зёрна
-зафиксированы (`SEED = 42`). Веса предобученных энкодеров загружаются скриптом
-`src/data/download_models.py` и в репозиторий не входят.
+Обучение декодеров и прогоны экспериментов выполнены на NVIDIA RTX 2060 SUPER (CUDA); подготовка
+набора — локально на Apple M2 (MPS). Зёрна зафиксированы (`SEED = 42`). Веса генераторов правок
+(SD 1.5/2.1 inpainting, LaMa) скачивает `src/data/download_models.py`; веса предобученных энкодеров
+(CLIP ViT-L/14, SigLIP SO400M) и модели Qwen2.5-VL подтягиваются библиотеками `transformers` и
+`diffusers` при первом запуске и в репозиторий не входят.
 
 ## Набор данных partialgen-cv26
 
@@ -129,14 +138,16 @@ bash tools/build_dataset_all.sh                # сборка набора parti
 | Стратегии масок | объект из разметки COCO, прямоугольник, штрих кистью |
 | Разметка | COCO JSON + PNG-маски + CSV метаданных |
 
-Правка применяется строго по формуле `x' = M ⊙ G(x, M, t) + (1 − M) ⊙ x`, поэтому область вне
-маски побитово совпадает с подлинным кадром. Низкоуровневый признак практически не разделяет
-классы (AUC ≈ 0,53 без искажений), то есть тривиального шортката в наборе нет. Описание —
+Правка применяется строго по формуле `x' = M ⊙ G(x, M, t) + (1 − M) ⊙ x` до сохранения в файл,
+поэтому область вне маски совпадает с подлинным кадром до JPEG-кодирования (файлы набора хранятся
+в JPEG, качество 92). Измеренный низкоуровневый признак практически не разделяет классы (AUC ≈ 0,53
+без искажений), то есть набор не содержит очевидного низкоуровневого шортката. Описание —
 [`data/DATASET_CARD.md`](data/DATASET_CARD.md), полное воспроизведение — `bash tools/build_dataset_all.sh`.
 
-**Полный архив набора** (~287 МБ) публикуется на Hugging Face:
-<https://huggingface.co/VesnazH/partialgen-cv26-models> (там же лежат обученные модели).
-Карточка набора — [`data/DATASET_CARD.md`](data/DATASET_CARD.md).
+**Полный архив набора** (~287 МБ) публикуется отдельно на Hugging Face:
+<https://huggingface.co/datasets/VesnazH/partialgen-cv26> (активна после загрузки архива).
+Обученные модели — <https://huggingface.co/VesnazH/partialgen-cv26-models>; карточка набора —
+[`data/DATASET_CARD.md`](data/DATASET_CARD.md).
 
 ## Модели
 

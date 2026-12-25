@@ -1,0 +1,1389 @@
+[
+ {
+  "id": "2611.37378",
+  "title": "Spherical Multi-Prototype Learning for Generalizable AI-Generated Image Detection",
+  "authors": [
+   "Kun Guo",
+   "Haoyue Wang",
+   "Sheng Li",
+   "Xinpeng Zhang",
+   "Zhenxing Qian"
+  ],
+  "published": "2026-11-27",
+  "updated": "2026-11-27",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "AI-generated image detection requires generalization and robustness to unseen scenarios. Many existing detectors rely on low-level forensic traces that common post-processing can weaken or erase. Some detectors draw on pretrained vision models to distinguish real from generated images. However, such methods may underuse the rich semantic structure of the learned representations, limiting generalization to unseen scenarios. To address this challenge, we propose PE-SMP, which pairs a frozen Perception Encoder(PE) with a Spherical Multi-Prototype (SMP) head. Its design is guided by two observations of PE features. First, real and generated feature centroids exhibit systematic angular offsets within semantic classes. Second, these offsets structure exhibit a shared direction, with residual directions that align more closely among semantically related classes. To exploit this structure in pretrained features, we design SMP to learn paired real and fake prototypes for each visual context using shared and local offsets. It aggregates angular distance differences across prototype pairs through soft routing. Extensive experiments show that PE-SMP, trained solely on GenImage SD v1.4, outperforms prior baselines by 23.88% across seven benchmarks and remains robust to common post-processing. SMP also improves mean accuracy in all five tested pretrained backbone configurations. The code will be available at https://github.com/guokun111/PE-SMP.",
+  "url": "https://arxiv.org/abs/2611.37378v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2611.35875",
+  "title": "Explaining Without Forgetting: Bridging Off-the-Shelf Detectors with a Multimodal LLM for Explainable Deepfake Detection",
+  "authors": [
+   "Evlampios Apostolidis",
+   "Dimitrios Kaltsios",
+   "Vasileios Mezaris"
+  ],
+  "published": "2026-11-26",
+  "updated": "2026-11-26",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "State-of-the-art deepfake detectors can be highly accurate but operate as black boxes, and their decisions are typically explained through saliency maps that show where a detector focuses but not why, leaving the interpretation to human experts. To explain decisions in natural language while retaining the forensic capability of such detectors, we propose EwF (Explaining without Forgetting), a detector-agnostic framework in which a frozen, off-the-shelf deepfake detector acts as a forensic expert for a multimodal large language model (MLLM). A lightweight adapter maps the detector's spatial feature map, location by location, into forensic tokens that enter the MLLM next to its native image tokens, so that a new detector can be plugged in by training only the adapter and performing low-rank adaptation of the MLLM. A staged training scheme first adapts the framework to deepfake detection, on data that match the detector's training regime, and then teaches it to explain its decisions. We couple Qwen3-VL-4B with four detectors of different architectures and training regimes, and evaluate intra-dataset (FaceForensics++, two compression levels) and cross-dataset (Celeb-DF, DFDC, WildDeepfake) detection performance, as well as detection and explanation performance on DD-VQA. Paired statistical tests show that EwF preserves or significantly improves the detection performance of every coupled detector, while its explanations outperform those of state-of-the-art methods for explainable deepfake detection.",
+  "url": "https://arxiv.org/abs/2611.35875v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2611.31036",
+  "title": "Déjà VAE: When Do Autoencoder Traces Reveal Generated Images?",
+  "authors": [
+   "Saugat Pandey"
+  ],
+  "published": "2026-11-23",
+  "updated": "2026-11-23",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "A latent diffusion model's output has already passed through its autoencoder, so a second round trip changes it very little. This \"déjà vu\" underlies reconstruction-based detectors of generated images; we analyse when it reveals a generated image and when it does not. Read by a frozen vision foundation model without training, the trace is strongest in intermediate layers, and, unlike pixel-level reconstruction error, it treats blur as a sign of a real image. It belongs to the generator's exact decoder: on Synthbuster, the exact decoders of Stable Diffusion 1.3, 1.4, 2 and XL are the strongest of eight autoencoders and catch 94-100% of their generators' images at a 5% false-alarm rate (SDXL's version identified post hoc), while near-identical versions catch 7-42%. A detector trained only on real photographs and their autoencoder copies matches one trained on 162k generated images on GenImage (+2.3 points, 95% CI [0.9, 3.7]) and complements it in fusion, but one resize with JPEG re-save, or a mild blur, costs it 19-27 points. Two lessons concern benchmarks. The in-the-wild benchmark Chameleon can be solved from image width alone. And on Synthbuster, how the real photographs are matched to the generated images' size decides whether our detector leads or trails (+4.4 or -9.7 points): the matching protocol alone can reverse a detector comparison. Code and per-image scores: https://github.com/iamsaugatpandey/deja-vae",
+  "url": "https://arxiv.org/abs/2611.31036v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2611.16307",
+  "title": "DEDCA: Test-Time Adaptation for Generalized AI-Generated Image Detection",
+  "authors": [
+   "Hao Tan",
+   "Qimin Zhang",
+   "Lihuang Fang",
+   "Kebing Jin",
+   "Jinghui Qin"
+  ],
+  "published": "2026-11-12",
+  "updated": "2026-11-12",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "AI-generated image detectors face significant challenges when deployed in real-world environments, particularly when test samples are produced by unseen generators that deviate from the source training distribution. Existing detectors often rely on a single type of evidence, such as semantic representations or low-level generation traces, making them vulnerable when the corresponding cue becomes unreliable. Moreover, adapting detectors to newly emerging generators usually requires target labels or retraining, which is costly and impractical. To address these challenges, we propose Dual-Evidence Disagreement-Constrained Adaptation (DEDCA), a test-time adaptation framework for generalized AI-generated image detection. DEDCA constructs a dual-evidence detector by combining CLIP-based semantic evidence with trace evidence extracted from shuffled entropy and residual statistics, and introduces a reliability-aware gate to perform sample-specific adaptive fusion. Our key idea is to exploit the disagreement between the two evidence streams as an unlabeled adaptation signal, enabling the detector to adjust to target-domain shifts without relying on target labels or blindly trusting a single prediction stream. Experiments show that DEDCA achieves superior performance on the GenImage benchmark by outperforming state-of-the-art AI-generated image detectors and test-time adaptation methods with 92.0\\% average accuracy.",
+  "url": "https://arxiv.org/abs/2611.16307v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2610.23144",
+  "title": "From GAN-Based Models to GPT-5: A Taxonomy-Guided Study of Human Performance in Detecting Deepfake Face Images",
+  "authors": [
+   "Zhiqing Guo",
+   "Lixin Jia",
+   "Luning Sun",
+   "Xiaowei Chen",
+   "Guofeng Yu",
+   "Liejun Wang",
+   "Gaobo Yang",
+   "David Stillwell",
+   "Thorsten Holz",
+   "Shujun Li"
+  ],
+  "published": "2026-10-16",
+  "updated": "2026-10-19",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.CR",
+   "cs.HC"
+  ],
+  "abstract": "Generative models for deepfakes have rapidly evolved from GAN-based architectures to diffusion models and multimodal large language models (MLLMs). However, empirical research on human performance in detecting deepfake face images has not kept pace. It remains unclear if (and how) detection performance varies across generative models and whether model-specific training improves detection more effectively than general-purpose training. In this paper, we propose the \\emph{Deepfake Face Artifact Taxonomy} (DFAT), a cross-model taxonomy of human-recognizable visual artifacts in deepfake face images, based on which we build both general-purpose and model-specific training materials. Through an online experiment ($n = 524$), we examined human performance in detecting deepfake face images and evaluated training efficacy across five representative generative models: three GAN-based, one diffusion-based, and one MLLM (GPT-5). Our results show that participants' detection accuracy was strongly model-dependent and that images generated by more recent and advanced models were not necessarily harder to detect. After training, participants achieved significant performance gains across most conditions, and their improvement varied by model. Notably, model-specific training generally yielded greater numerical gains than general-purpose training. In a five-month follow-up test ($n = 342$), we observed no significant decline in detection accuracy and no significant increase in perceived stress. Overall, our findings provide actionable insights for designing effective, sustainable, and targeted training programs to counter the growing threat posed by deepfakes.",
+  "url": "https://arxiv.org/abs/2610.23144v2",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2610.17791",
+  "title": "When, Where, and Why: Hierarchical Causal Explainability for Video Face Understanding with MLLMs",
+  "authors": [
+   "Anubhav Kataria",
+   "Shreya Ghosh",
+   "Jingwen Ye",
+   "Abhinav Dhall"
+  ],
+  "published": "2026-10-13",
+  "updated": "2026-10-13",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Understanding facial behaviour in video requires answering three fundamental questions: when a key facial expression occurs, where the model attends on the face at that moment, and why that evidence is necessary rather than merely correlated. Today's multimodal large language models (MLLMs) can label and describe video, but they rarely provide faithful explanations, especially for small facial movements that change over time. We present VideoFace-X-LLM, a framework for explainable facial video understanding comprising two key components. First, we introduce ExplainFace, a weakly supervised video-text corpus for facial behaviour understanding, automatically constructed from CelebV-HQ videos and validated through human evaluation and a two-model audit (at most 2.3% contradictions), demonstrating consistent gains across two backbone architectures. Second, H-TCC (Hierarchical Temporal Spatial Causal Concepts), which finds the key temporal moments (When), the facial regions (Where), and verifies its causal necessity (Why) through targeted occlusion. Fine-tuning on ExplainFace raises appearance Macro F1 from 19.48% to 32.87% (+13.39), with gains of +4.38 on actions, +6.77 on temporal emotion, and +11.84 F1 on deepfake detection. We also measure the explanations pointing lift, face/edge lift, stability, an Adebayo sanity check, and a necessity test rather than only showing examples. Our models, code, and corpus are available on request for research use.",
+  "url": "https://arxiv.org/abs/2610.17791v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2610.11381",
+  "title": "EvoKnow: Continual Knowledge Evolution for AI-Generated Image Detection",
+  "authors": [
+   "Zhiheng Peng",
+   "Wenwei Jin",
+   "Yangshi Ge",
+   "Siyu Xia",
+   "Jiawei Li",
+   "Xu Tang"
+  ],
+  "published": "2026-10-08",
+  "updated": "2026-11-15",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "AI-generated image detectors are commonly trained on fixed generator domains and become difficult to maintain as new generative models emerge. Continual adaptation is challenging because replaying historical generated images is costly, whereas updating shared parameters with limited current-domain data can overwrite prior forensic knowledge. We propose EvoKnow, a replay-free framework that formulates continual AI-generated image detection as forensic knowledge evolution. EvoKnow preserves a shared forensic basis learned from base domains, incrementally adds isolated residual experts for complementary generator-relevant evidence, and retrieves expertise through an Analytical Incremental Router (AIR) updated in closed form from current-stage generated images and accumulated sufficient statistics. Experiments demonstrate effective cross-generator generalization, few-shot expansion, and long-horizon continual adaptation. With ten generated images per arriving generator, EvoKnow achieves 96.70% average accuracy on non-base GenImage generators and 94.48% accuracy on Chameleon without target-benchmark adaptation. Under a strict replay-free continual learning protocol, EvoKnow achieves state-of-the-art continual learning performance, attaining 96.32% mean stage-wise accuracy and 4.32% average forgetting.",
+  "url": "https://arxiv.org/abs/2610.11381v2",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2609.39662",
+  "title": "Typographic Attack Against VLM-based AI-generated Image Detection",
+  "authors": [
+   "Eunmin Lee",
+   "Jungwoo Kim",
+   "Jong-Seok Lee"
+  ],
+  "published": "2026-09-30",
+  "updated": "2026-09-30",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Vision-language models (VLMs) are increasingly used for AI-generated image (AIGI) detection, providing natural-language explanations for authenticity judgments. However, their ability to interpret text within images may also expose these judgments to misleading semantic cues. We systematically evaluate typographic attack strategies across detection-oriented, open-weight, and commercial VLMs, considering both real-to-fake and fake-to-real attacks. Our results show that reasoning modes generally exhibit greater vulnerability than direct modes and that attack effectiveness exhibits pronounced directional asymmetry. Moreover, larger models tend to exhibit higher clean detection accuracy but also higher attack success rates. We further examine attack robustness under image and text transformations and investigate whether overlays indicating the correct class can aid error correction. Together, these analyses characterize how typographic attacks influence authenticity judgments and expose limitations of current VLM-based AIGI detection systems.",
+  "url": "https://arxiv.org/abs/2609.39662v1",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2609.39066",
+  "title": "Agentic Tool-Augmented Reasoning for Explainable Image Forgery Detection",
+  "authors": [
+   "Zhiya Tan",
+   "Jing Huang",
+   "Changtao Miao",
+   "Lin Tan",
+   "Xin Zhang",
+   "Weiwei Feng",
+   "Jianshu Li",
+   "Joey Tianyi Zhou"
+  ],
+  "published": "2026-09-30",
+  "updated": "2026-09-30",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Conventional image forgery detection methods produce binary scores or pixel-level masks without interpretable evidence, while recent multimodal large language model (MLLM)-based approaches generate post-hoc explanations of predetermined classification results rather than reasoning from evidence. Inspired by the forensic workflow of human judicial experts, we propose Agentic Tool-Augmented Reasoning (ATAR), a framework integrating 22 specialized forensic tools across seven complementary domains to autonomously detect, localize, and explain image forgeries through multi-turn reasoning. A Dual-Stream Forensic Reasoning paradigm combines a high-level semantic anomaly path, which magnifies suspicious regions for fine-grained inspection, with a low-level forgery artifact path, which invokes forensic tools to extract objective evidence. We further introduce Forensics Curriculum Learning: during General Experience SFT, an automated teacher-student mentoring pipeline synthesizes multi-turn tool-usage reasoning trajectories; during Forensic Scene RL, a Tool Prior Curriculum guides early tool exploration and progressively transfers control to the agent, while a Structured Evidence Reward provides fine-grained process-level supervision. Experiments across IMDL, Deepfake detection, DMDL, and AIGC detection show that ATAR achieves 78.5% average image-level F1 on six zero-shot IMDL benchmarks, surpassing the strongest MLLM baseline by 11.8 percentage points, and remains competitive with specialized detectors on other tasks while producing substantially more faithful and grounded explanations.",
+  "url": "https://arxiv.org/abs/2609.39066v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2609.35536",
+  "title": "Look Before You Judge: Training-Free Region Mining for Grounded and Explainable Deepfake Detection",
+  "authors": [
+   "Chia-Ling Chen",
+   "Yu-Ting Ta",
+   "Jian-Yu Jiang-Lin",
+   "Tai-Ming Huang",
+   "Ling Lo",
+   "Po-Ching Chen",
+   "Yan-Tsung Wang",
+   "Pei-Heng Li",
+   "Ling Zou",
+   "Hong-Han Shuai",
+   "Wen-Huang Cheng"
+  ],
+  "published": "2026-09-28",
+  "updated": "2026-09-28",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Multimodal large language models (MLLMs) can explain deepfake verdicts in natural language, but such explanations are not necessarily visually grounded in the visual evidence underlying the prediction. A model may describe plausible artifacts inferred from language priors rather than from image evidence. Existing grounding methods improve visual reliance through decoding or attention interventions, but they generally strengthen grounding over the entire image, making them ill-suited for forensic artifacts that are subtle, spatially localized, and image-dependent. We propose Look Before You Judge, a training-free framework that formulates explainable deepfake detection as a sequential evidence acquisition process. Instead of directly predicting image authenticity from holistic visual reasoning, our framework first identifies image-specific candidate evidence regions by contrasting the MLLM's decoder-to-visual attention between an original image and its Gaussian-blurred counterpart. The identified regions are then inspected individually, and the resulting local evidence is integrated with the global image context before reaching a final verdict. The framework operates without manipulation masks, external forensic models, or parameter updates, making it directly applicable to off-the-shelf MLLMs. Across five open-source MLLMs on TriDF and MMTD-Set, our framework improves detection accuracy by up to 12.8%, reduces CHAIR by up to 33.4% and hallucination rate by up to 21.3%, and outperforms representative training-free decoding and attention methods.",
+  "url": "https://arxiv.org/abs/2609.35536v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2609.33683",
+  "title": "MAD-Guard: Controlled Study of Autoregressive Generation versus Direct Decision Interfaces for Closed Multimodal Forensic Tasks",
+  "authors": [
+   "Hao Chen"
+  ],
+  "published": "2026-09-27",
+  "updated": "2026-11-28",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.CR"
+  ],
+  "abstract": "When should multimodal foundation models generate tokens, and when should they directly output a decision? We present MAD-Guard, a controlled study of output-decision interfaces for closed multimodal forensic tasks. Once a multimodal representation is computed, is autoregressive generation necessary for closed forensic decisions with high input complexity but low output entropy? Under a matched Qwen3-VL-8B backbone, 2,400 FakeClue training samples, and LoRA budget ($r=16, α=32$) on Huawei Ascend 910C NPUs, we evaluate a progression of decision interfaces (AR-SFT [generate] $\\to$ Logit Slice $\\to$ Binary Direct Head $\\to$ +choice $\\to$ +act $\\to$ CLM-Head) and decompose latency into backbone representation (53.12 ms), 151,643-way vocabulary projection (+85.04 ms $\\to$ 138.16 ms), and decoding (+248.26 ms $\\to$ 386.42 ms). Under 1-to-1 binary supervision ($\\mathcal{L}_{\\mathrm{BCE}}$), a Binary Direct Head cuts latency by $2.60\\times$-$7.27\\times$ (53.12 ms) and lowers calibration error by $1.88\\times$ (ECE = 0.0450 vs. 0.0845), with a -1.80% accuracy trade-off (93.10% vs. 94.90%; 0.9795 vs. 0.9871 ROC-AUC) from forfeiting token priors. Gains above AR-SFT arise either from multi-task attribution and uncertainty gating (+choice+act: 96.44% accuracy, 0.9940 ROC-AUC, 0.0187 ECE at 53.71 ms) or from a disaggregated contrastive head (CLM-Head: 96.55% binary and 96.44% multi-task accuracy, 0.0166 ECE, 98.79% 7-class attribution at 54.42 ms) retaining semantic priors without token decoding. Across 5,000 out-of-sample images from five benchmarks, our framework excels on synthetic, camouflage, and document forgeries (96.44% GenImage, 97.73% Chameleon, 91.84% Doc) while showing a clear boundary on compressed face manipulation (FF++ ROC-AUC = 0.5913).",
+  "url": "https://arxiv.org/abs/2609.33683v2",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2609.29064",
+  "title": "EIB-Net: Entropy-Guided Information Bottleneck for Generalizable AI-Generated Image Detection",
+  "authors": [
+   "Zhida Zhang",
+   "Xinlei Ma",
+   "Jie Cao"
+  ],
+  "published": "2026-09-24",
+  "updated": "2026-09-24",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "The proliferation of photorealistic AI-generated images demands robust detection methods that generalize across diverse generative models. While existing approaches target manipulation-based forgeries with local artifacts, generation-based images (e.g., from diffusion models) lack such traces, posing a fundamental challenge. We observe that generative models prioritize global semantics at the expense of local texture fidelity, making low-texture regions key indicators of synthetic origin. To exploit this, we propose EIB-Net, an Entropy-guided Information Bottleneck Network. EIB-Net introduces a novel Image Entropy (IE) metric to automatically select the most informative (lowest-entropy) patch, then processes it with a Variational Information Bottleneck (VIB) to learn compact, generalizable features. Extensive experiments on DIFF, DiffusionForensics, and GenImage benchmarks demonstrate state-of-the-art performance: EIB-Net achieves 85.7\\% accuracy using only 2\\% of training data, outperforming full-image baselines by over 15\\%, and maintains robust cross-generator generalization (83.5\\% average accuracy on GenImage). Furthermore, our entropy-guided patch selection (EGPL) consistently enhances diverse backbones (CNNs and Transformers), proving its practical value for data-efficient detection.",
+  "url": "https://arxiv.org/abs/2609.29064v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2608.09593",
+  "title": "MADBench: A Benchmark for Modality-Aware Audio Deepfake Detection",
+  "authors": [
+   "Yanqiu Li",
+   "Yang Xiao",
+   "Jisheng Bai",
+   "Bin Chen",
+   "Hong Jia",
+   "Ting Dang"
+  ],
+  "published": "2026-08-10",
+  "updated": "2026-08-10",
+  "primary": "cs.SD",
+  "categories": [
+   "cs.SD",
+   "cs.AI"
+  ],
+  "abstract": "Recent advances in speech synthesis and audio generation have made high-fidelity acoustic forgery low-cost and difficult to attribute, enabling a realistic attack scenario in which speech and background audio are independently manipulated over otherwise authentic video. Yet existing research either focuses on visual manipulation, addresses speech detection in isolation, or conflates speech and non-speech audio as a single undifferentiated audio stream, overlooking the distinct forensic challenges posed by background audio. This conflation is consequential: the two acoustic components arise from fundamentally different generative mechanisms, exhibit distinct artifact profiles, and pose different challenges to detection systems. We introduce MADBench, the first benchmark that treats speech and environmental audio as distinct acoustic components, enabling component-aware evaluation of audio deepfake detection across independently manipulated forgery sources. We benchmark representative state-of-the-art detectors and multimodal large language models under a unified protocol. Our experiments reveal that environmental audio manipulation is more detectable than synthetic speech across general-purpose encoders, while existing pretrained detectors fail on both acoustic components, and manipulated environmental audio asymmetrically degrades speech deepfake detection, findings entirely invisible under the single-label paradigm of prior benchmarks. MADBench establishes a rigorous foundation for future research into robust, component-aware audio deepfake detection.",
+  "url": "https://arxiv.org/abs/2608.09593v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2608.07863",
+  "title": "Low, High, and Semantic-Level Vision-Language Learning for AI-Generated Image Detection",
+  "authors": [
+   "Qian Yao",
+   "Luming Yang",
+   "Jun-Jie Huang",
+   "Yongjun Wang",
+   "Xinwang Liu",
+   "Meng Wang"
+  ],
+  "published": "2026-08-08",
+  "updated": "2026-10-09",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "eess.IV"
+  ],
+  "abstract": "Driven by advances in diffusion models and autoregressive models, the fidelity and resolution of AI-generated images now rival those of real images. However, existing AI-generated image detection methods often downsample the images,inevitably overlooking critical low-level texture details in high-resolution AI-generated images, thereby limiting their detection performance. In addition, the continuous emergence of unknown generative models makes large-scale pre-training datasets inaccessible. To address these challenges, we propose a novel AI-generated image detector, termed LHSDet (Low-, High-, and Semantic-level Detection). Specifically, we formulate the AI-generated image detection task as a Visual Question Answering problem, leveraging a fine-tuned vision-language framework to fully exploit the complementary information between visual and textual modalities. Recognizing that the default visual encoder of existing vision-language models is not tailored for AI-generated image detection, we redesign a visual encoder to better capture both the low-level and high-level artifacts inherent in AI-generated images. Furthermore, we incorporate a semantic-level textual branch to enable multi-modal feature fusion and detection. Consequently, LHSDet employs a triple-branch architecture to extract complementary multi-modal features: a low-level visual branch that aggregates non-overlapping patches for local texture cues, a high-level visual branch based on SigLIP2 for global perception feature extraction,and a semantic-level textual branch that generates captions using BLIP-2. Extensive experimental results demonstrate that LHSDet achieves strong detection accuracy and robust performance across diverse generative models.",
+  "url": "https://arxiv.org/abs/2608.07863v2",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2608.06865",
+  "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
+  "authors": [
+   "Xuechao Zou",
+   "Shun Zhang",
+   "Kai Li",
+   "Yi Zhou",
+   "Xinyu Sun",
+   "Yuhui Chen",
+   "Zhe Wu",
+   "Congyan Lang",
+   "Junliang Xing"
+  ],
+  "published": "2026-08-07",
+  "updated": "2026-08-07",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.MA"
+  ],
+  "abstract": "The malicious use of generative artificial intelligence to create highly realistic deepfake videos raises serious ethical concerns and poses substantial challenges to AI safety. However, existing deepfake video benchmarks provide limited coverage of recent synthesis methods and generally lack reliable fine-grained textual annotations. Meanwhile, conventional detectors and multimodal large language models (MLLMs), whether operating as a single model or relying on a single analytical perspective, often fail to capture subtle forgery artifacts, limiting their generalization to emerging AI-generated methods. To address these limitations, we introduce FaceVid-Forensics-100K, a large-scale deepfake video dataset comprising 100,000 videos and spanning 33 synthesis methods across face swapping, face reenactment, and entire-face synthesis, including recent generators such as Seedance 2.0. The dataset provides fine-grained textual annotations of visual observations and verdict-consistent forensic explanations, automatically synthesized through a multi-model aggregation and conflict-resolution pipeline powered by advanced MLLMs. Building on this benchmark, we propose a multi-agent forensic reasoning framework that employs four specialized domain-expert agents to independently analyze forgery cues from four perspectives: texture, lighting, motion, and physics. A judge agent then reconciles their reports to produce a final prediction together with an explanation. Extensive evaluations on out-of-domain test sets show that, despite being composed entirely of small open-source MLLMs, our framework outperforms all methods including closed-source GPT and Gemini models and ranks first across all reported metrics on this benchmark. The project page is available at https://xavierjiezou.github.io/ARGUS/.",
+  "url": "https://arxiv.org/abs/2608.06865v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2608.04935",
+  "title": "Unleashing the Potential of Vision-Language Models for Generalizable AI-Generated Image Detection",
+  "authors": [
+   "Weihan Cai",
+   "Hao Tan",
+   "Zichang Tan",
+   "Jun Wan",
+   "Xinping Gao"
+  ],
+  "published": "2026-08-05",
+  "updated": "2026-11-21",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "A linear classifier trained on frozen DINOv3 features can outperform specialized detectors of AI-generated images in the wild. This success has motivated efforts to further adapt DINOv3 for detection, but we find that the same evaluation protocol underestimates the potential of a vision-language model. When linear probes are trained on images from the same generator, Perception Encoder (PE) performs worse than DINOv3 on in-the-wild benchmarks. Yet real and generated images form more distinct local groups in PE's frozen feature space. Image-text pretraining gives PE a source of supervision directly relevant to this distinction: captions can identify an image as AI-generated, allowing PE to learn high-level semantics about image provenance. Conventional linear probing uses only the image encoder. We introduce Semantic Prototype Calibration (SPC), which instead initializes the linear head of the frozen image encoder with text embeddings that describe real and AI-generated images. Across nine in-the-wild subsets, SPC raises mean accuracy from 84.8\\% to 92.9\\% for PE and from 81.4\\% to 98.5\\% for MoEViE. Both models also improve on controlled benchmarks. MoEViE-SPC outperforms specialized detectors with more elaborate task-specific designs. These results establish SPC as a simple and effective baseline for generalizable AI-generated image detection.",
+  "url": "https://arxiv.org/abs/2608.04935v3",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2607.24016",
+  "title": "DailyBench: A Unified Benchmark for AI-Generated and Manipulated Images from Modern Generative Models",
+  "authors": [
+   "Xin Jiang",
+   "Hao Tang",
+   "Junyao Gao",
+   "Zijie Yang",
+   "Meiqi Cao",
+   "Fei Shen",
+   "Dongming Zhang",
+   "Zechao Li",
+   "Yongdong Zhang"
+  ],
+  "published": "2026-07-27",
+  "updated": "2026-10-22",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Recent advances in generative models have shifted AI-generated image detection from identifying easily distinguishable, fully synthetic images to identifying highly realistic content generated by both modern generation and manipulation pipelines. However, existing detection benchmarks are often built with outdated generative models and primarily emphasize full-image synthesis, creating a growing mismatch between benchmark data and the images encountered in real-world generation and editing scenarios. To bridge this gap, we introduce DailyBench, a high-quality unified benchmark for evaluating whether AI-generated image detectors can generalize across both modern full-image synthesis and object-level manipulation. DailyBench contains two complementary subsets: FakeBench, which includes high-quality images synthesized by recent open-source and commercial generative models, and ManipulationBench, which introduces challenging object-level edits applied to real images using advanced image-conditional models. This design makes DailyBench a realistic testbed for studying both generator-level generalization and manipulation-aware detection under subtle local edits. Experiments on DailyBench reveal substantial robustness gaps in current detectors: methods reporting 91-96% balanced accuracy on GenImage drop to 52-79% on FakeBench and 43-67% on ManipulationBench. These results show that existing detectors remain poorly generalized to realistic synthesis and manipulation, highlighting DailyBench as a rigorous testbed for developing robust and manipulation-aware AI-generated image detection methods. The project is available at https://dailybench.github.io/",
+  "url": "https://arxiv.org/abs/2607.24016v6",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2607.13234",
+  "title": "Continuously Evolving Deepfake Detection: An Architecture and Public-Benchmark Evaluation of a Dynamic Detection System",
+  "authors": [
+   "Ken Jon Miyachi",
+   "Dylan Uys"
+  ],
+  "published": "2026-07-14",
+  "updated": "2026-07-14",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "Deepfake detectors that achieve near-perfect scores on academic benchmarks collapse on real-world content: recent in-the-wild evaluations report AUC drops of 45-50% for state-of-the-art open-source models. We argue this gap is structural: static detectors are trained once against a moving generative frontier. We present BitMind Forensics (BMF), trained through Bittensor SN34, an open adversarial competition that continually refreshes the training distribution. We evaluate one dated export comprising image, general-video, and human-video checkpoints across nineteen public datasets: the canonical face-swap suites (FaceForensics++, Celeb-DF v1/v2/++, DFDC, DFD, UADFV, DF40) and recent in-the-wild and AI-generated-media benchmarks (Sumsub, Deepfake-Eval-2024, WildRF, Community Forensics, AIGCDetectBench, GenImage, AI-GenBench, AIGIBench, RAID, GenVidBench, GenVideo-100K). BMF reaches 0.936 AUC on Sumsub's original images and 0.872 pooled AUC over its full four-condition manipulation battery (1.4M images), staying robust under perturbation (0.855 JPEG, 0.799 downscaled), while GPEN enhancement improves detection (0.996). On Deepfake-Eval-2024, it matches the best commercial detector on images (0.915 vs 0.90) and exceeds it on video (0.822 vs 0.79), far above the best open-source detectors (0.56 and 0.63). It reaches 0.991 AUC on a 21-generator AI-image panel and 0.918 on GenVidBench, and exceeds the FF++-trained frontier on DFDC (0.947 vs 0.843) and Celeb-DF v2 (0.9985 vs 0.956), both contamination-audited, with statistical parity on Celeb-DF++. In a temporal study, successive dated exports improve on held-out media from generators absent from the static baseline's training (image 0.842 to 0.902; video 0.864 to 0.936). Our evaluation harness is public, and at publication the production API serves the exact evaluated snapshot for independent verification.",
+  "url": "https://arxiv.org/abs/2607.13234v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2606.26552",
+  "title": "Perception, Verdict, and Evolution: Hindsight-Driven Self-Refining Forensics Agent for AI-Generated Image Detection",
+  "authors": [
+   "Yangjun Wu",
+   "Keyu Yan",
+   "Yu Liu",
+   "Jingren Zhou",
+   "Fei Huang",
+   "Rong Zhang",
+   "Zhou Zhao",
+   "Fei Wu"
+  ],
+  "published": "2026-06-25",
+  "updated": "2026-06-25",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "The rapid advancement of generative models presents a significant challenge to existing deepfake detection methods, particularly given the widespread dissemination of highly realistic AI-generated images. Although Multimodal Large Language Models (MLLMs) show strong potential for this task, existing approaches suffer from two key limitations: insufficient sensitivity to fine-grained forensic artifacts and reliance on static synthetic supervision from frontier models, leading to limited flexibility and high-cost. To address these issues, we propose ForeAgent, an agentic forensics framework for AI-generated image detection with iterative self-evolution. First, ForeAgent adopts a Perception-Verdict architecture that aggregates multi-view cues spanning semantic, spatial, and frequency-domain features, and leverages an MLLM as a verdict module to fuse these signals for a logical-grounded verdict. Second, to enable continual self-improvement, we introduce a Hindsight-Driven Self-Refining strategy following a Sampling-Reflection-Evolution paradigm. The agent performs inference rollouts on training instances. Guided by ground-truth labels as hindsight, it reflects on failure cases and low-quality reasoning trajectories to regenerate higher-quality reasoning traces. These synthesized samples are then strictly filtered through a dual-expert quality gating module. ForeAgent continuously evolves via fine-tuning on self-curated high-quality samples. Extensive experiments demonstrate that ForeAgent achieves state-of-the-art performance on the Chameleon benchmark, reaching 82.18% accuracy (+16.41% over AIDE), and achieves 93.3% mean accuracy on AIGCDetect-Benchmark across 16 generators. In addition, external evaluation shows that ForeAgent produces more consistent and causally grounded reasoning compared to GPT-5 and GPT-5-mini.",
+  "url": "https://arxiv.org/abs/2606.26552v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2606.20488",
+  "title": "How Fragile Are Training-Free AI-Generated Image Detectors? A Controlled Audit of Score Direction, Preprocessing, and Compression",
+  "authors": [
+   "Jingwen Zhou",
+   "Mingzhe Wang"
+  ],
+  "published": "2026-06-18",
+  "updated": "2026-06-18",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Training-free detectors of AI-generated images promise generator-agnostic deployment without classifier training, yet their reported numbers are rarely compared under a single controlled protocol. We audit two representative training-free scores -- an autoencoder-reconstruction score (AEROBLADE-style) and a noise-perturbation feature-similarity score (RIGID-style) -- plus a naive feature-kNN control, on a common 1,500-image GenImage-derived benchmark spanning seven generators and JPEG compression at quality 70 and 50. The audit yields three cautionary findings. (i) Implementation details masquerade as method differences: replacing the LPIPS backbone (AlexNet -> VGG-16) changes overall AUROC by +0.085, and switching between resize-to-512 and native-resolution preprocessing flips per-generator conclusions by up to 0.38 AUROC. (ii) Score direction is not a property of the method but of its hyperparameters: the RIGID-style score is inverted (AUROC < 0.5) on SD1.5 and Wukong at noise level sigma=0.05, recovers to >0.5 for every generator at sigma=0.01, and collapses to 0.15 at sigma=0.3. (iii) Dataset format bias inflates robustness claims: without unified re-encoding, AUROC under JPEG-50 exceeds the clean condition for the AlexNet-backbone reconstruction score; after bias correction the residual anomaly localizes to a single generator (BigGAN). The audited scores have complementary per-generator failure sets, but naive z-score fusion does not beat the best single score, indicating that exploiting complementarity requires direction-aware combination.",
+  "url": "https://arxiv.org/abs/2606.20488v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2606.16137",
+  "title": "XAI-Grounded Explanation Generation for Speech Deepfake Detection with Training-Free Multimodal Large Language Models",
+  "authors": [
+   "Yupei Li",
+   "Qiyang Sun",
+   "Xiaoliang Wu",
+   "Chenxi Wang",
+   "Berrak Sisman",
+   "Björn W. Schuller"
+  ],
+  "published": "2026-06-15",
+  "updated": "2026-06-15",
+  "primary": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "abstract": "Speech deepfake detection (SDD) systems require trustworthy explanations for reliable decision-making. Existing explanation ways mainly fall into two categories. Traditional explainable AI (XAI), such as gradient-based attribution, produces low-level attribution signals tightly coupled with model decisions, and harder to be understood by human than natural language explanations. Meanwhile, large language model (LLM)-based explanation generation often produces generic and ungrounded descriptions due to the lack of heuristic evidence and task-specific supervision, stemming from limited grounded explanation datasets for SDD. We therefore propose a training-free explanation framework that integrates XAI evidence with multimodal LLMs to generate grounded and specific explanations. Using the PartialSpoof dataset, we construct a grounded explanation dataset and show that methods with XAI increase inside accuracy by over 45\\%, verified through human evaluation and faithfulness checks.",
+  "url": "https://arxiv.org/abs/2606.16137v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2606.07034",
+  "title": "ForensicConcept: Transferable Forensic Concepts for AIGI Detection",
+  "authors": [
+   "Menyanshu Zhou",
+   "Ziyin Zhou",
+   "Ke Sun",
+   "Yunpeng Luo",
+   "Jiayi Ji",
+   "Xiaoshuai Sun",
+   "Rongrong Ji"
+  ],
+  "published": "2026-06-05",
+  "updated": "2026-06-05",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "AI-generated image detectors achieve high accuracy on in-distribution data but often fail on unseen generators. A key obstacle to understanding this failure is the black-box nature of current detectors: they do not reveal which evidence drives their decisions. We propose ForensicConcept, a framework that extracts explicit forensic concepts from detectors and enables their transfer across backbones. Our method localizes decision-critical patches via Transformer attribution, clusters them into a compact concept codebook, and uses a concept-aligned projection to produce auditable evidence readouts. Motivated by prior studies showing that DINO representations can guide diffusion generation and exhibit concept-level correspondence with diffusion features, we introduce a generation-trace reference based on CleanDIFT diffusion features and quantify backbone-trace alignment via neighborhood-structure consistency (CKNNA). We further propose concept codebook injection to transfer diffusion-derived concepts into target backbones. Experiments on GenImage, GAN-family, and Chameleon benchmarks show consistent improvements over prior methods. We also find that CKNNA alignment predicts transfer effectiveness, providing a principled explanation for why some backbones yield more transferable forensic evidence than others.",
+  "url": "https://arxiv.org/abs/2606.07034v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2606.00101",
+  "title": "CoCoVideo: The High-Quality Commercial-Model-Based Contrastive Benchmark for AI-Generated Video Detection",
+  "authors": [
+   "Huidong Feng",
+   "Wentao Chen",
+   "Jie Chen",
+   "Xinqi Cai",
+   "Ruolong Ma",
+   "Yinglin Zheng",
+   "Yuxin Lin",
+   "Ming Zeng"
+  ],
+  "published": "2026-05-26",
+  "updated": "2026-05-26",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "With the rapid advancement of artificial intelligence generated content (AIGC) technologies, video forgery has become increasingly prevalent, posing new challenges to public discourse and societal security. Despite remarkable progress in existing deepfake detection methods, AIGC forgery detection remains challenging, as existing datasets mainly rely on open-source video generation models with quality far below that of commercial AIGC systems. Even datasets containing a few commercial samples often retain visible watermarks, compromising authenticity and hindering model generalization to high-fidelity AIGC videos. To address these issues, we introduce CoCoVideo-26K, a contrastive, commercial-model-based AIGC video dataset covering 13 mainstream commercial generators and providing semantically aligned real-fake video pairs. This dataset enables deeper exploration of the differences between authentic and high-quality synthetic videos and establishes a new benchmark for highly realistic video forgery detection. Building on this dataset, we propose CoCoDetect, a detection framework integrating contrastive learning with confidence-gated multimodal large language model (MLLM) inference. An R3D-18 backbone extracts spatio-temporal representations, while a confidence gate routes uncertain cases to an MLLM for reasoning about physical plausibility and scene consistency. Extensive experiments on CoCoVideo-26K and public benchmarks demonstrate state-of-the-art performance, validating the framework's robustness and generalizability. Our code and dataset are available at https://github.com/DonoToT/CoCoVideo.",
+  "url": "https://arxiv.org/abs/2606.00101v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2605.21207",
+  "title": "PGC: Peak-Guided Calibration for Generalizable AI-Generated Image Detection",
+  "authors": [
+   "Xiaoyu Zhou",
+   "Jianwei Fei",
+   "Peipeng Yu",
+   "Jingchang Xie",
+   "Chong Cheng",
+   "Zhihua Xia"
+  ],
+  "published": "2026-05-20",
+  "updated": "2026-05-20",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The rapid evolution of generative AI, from GANs to modern diffusion models, has resulted in increasingly subtle discriminative clues. These fine-grained signals are often overshadowed by dominant, high-fidelity image content (e.g., the main subject), limiting the reliability of existing detectors that predominantly rely on global representations. To address this challenge, we propose the Peak-Guided Calibration (PGC) framework. PGC introduces a novel strategy that aggregates salient features via a peak-focusing mechanism. Specifically, by employing a peak-sensitive aggregation that accentuates the most discriminative local clues, PGC leverages these critical signals to calibrate the global decision. This approach recovers subtle patterns that would otherwise be submerged in the global context. Furthermore, to better simulate real-world threats, we introduce the CommGen15 dataset, a challenging benchmark comprising samples from 15 commercial models. Extensive experiments demonstrate that PGC achieves state-of-the-art performance. Specifically, it improves mean accuracy by +12.3% on our CommGen15 dataset, and sets new records on standard benchmarks, including GenImage (+2.1%), AIGI (+3.5%), and UniversalFakeDetect (+1.7%). Code is available at https://github.com/xiaoyu6868/PGC.",
+  "url": "https://arxiv.org/abs/2605.21207v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2605.14799",
+  "title": "Can Visual Mamba Improve AI-Generated Image Detection? An In-Depth Investigation",
+  "authors": [
+   "Mamadou Keita",
+   "Wassim Hamidouche",
+   "Hessen Bougueffa Eutamene",
+   "Abdelmalik Taleb-Ahmed",
+   "Xianxun Zhu",
+   "Abdenour Hadid"
+  ],
+  "published": "2026-05-14",
+  "updated": "2026-05-26",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.CR",
+   "cs.SI"
+  ],
+  "abstract": "In recent years, computer vision has witnessed remarkable progress, fueled by the development of innovative architectures such as Convolutional Neural Networks (CNNs), Generative Adversarial Networks (GANs), diffusion-based architectures, Vision Transformers (ViTs), and, more recently, Vision-Language Models (VLMs). This progress has undeniably contributed to creating increasingly realistic and diverse visual content. However, such advancements in image generation also raise concerns about potential misuse in areas such as misinformation, identity theft, and threats to privacy and security. In parallel, Mamba-based architectures have emerged as versatile tools for a range of image analysis tasks, including classification, segmentation, medical imaging, object detection, and image restoration, in this rapidly evolving field. However, their potential for identifying AI-generated images remains relatively unexplored compared to established techniques. This study provides a systematic evaluation and comparative analysis of Vision Mamba models for AI-generated image detection. We benchmark multiple Vision Mamba variants against representative CNNs, ViTs, and VLM-based detectors across diverse datasets and synthetic image sources, focusing on key metrics such as accuracy, efficiency, and generalizability across diverse image types and generative models. Through this comprehensive analysis, we aim to elucidate Vision Mamba's strengths and limitations relative to established methodologies in terms of applicability, accuracy, and efficiency in detecting AI-generated images. Overall, our findings highlight both the promise and current limitations of Vision Mamba as a component in systems designed to distinguish authentic from AI-generated visual content. This research is crucial for enhancing detection in an age where distinguishing between real and AI-generated content is a major challenge.",
+  "url": "https://arxiv.org/abs/2605.14799v2",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2605.04358",
+  "title": "Intermediate Representations are Strong AI-Generated Image Detectors",
+  "authors": [
+   "Zhenhan Huang",
+   "Pin-Yu Chen",
+   "Tejaswini Pedapati",
+   "Jianxi Gao"
+  ],
+  "published": "2026-05-05",
+  "updated": "2026-05-05",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG"
+  ],
+  "abstract": "The rapid advancement in generative AI models has enabled the creation of photorealistic images. At the same time, there are growing concerns about the potential misuse and dangers of generated content, as well as a pressing need for effective AI-generated image detectors. However, current training-based detection techniques are typically computationally costly and can hardly be generalized to unseen data domains, while training-free methods fall short in detection performance. To bridge this gap, we propose a search-based method employing data embedding sensitivity in intermediate layers to detect AI-generated images. Given a set of real and AI-generated images, our method examines the similarity between original image embeddings and perturbed image embeddings, and detects AI-generated images based on the similarity. We examine the proposed method on two comprehensive benchmarks: GenImage and Forensics Small. Our method exhibits improved performance across different datasets compared to both training-free and training-based state-of-the-art methods. On average, our method achieves the largest performance gain on the Forensics Small benchmark by 39.61% compared to the best training-free method and 5.14% compared to the best training-based method in AUROC score.",
+  "url": "https://arxiv.org/abs/2605.04358v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2604.04608",
+  "title": "Beyond Semantics: Uncovering the Physics of Fakes via Universal Physical Descriptors for Cross-Modal Synthetic Detection",
+  "authors": [
+   "Mei Qiu",
+   "Jianqiang Zhao",
+   "Yanyun Qu"
+  ],
+  "published": "2026-04-06",
+  "updated": "2026-04-06",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The rapid advancement of AI generated content (AIGC) has blurred the boundaries between real and synthetic images, exposing the limitations of existing deepfake detectors that often overfit to specific generative models. This adaptability crisis calls for a fundamental reexamination of the intrinsic physical characteristics that distinguish natural from AI-generated images. In this paper, we address two critical research questions: (1) What physical features can stably and robustly discriminate AI generated images across diverse datasets and generative architectures? (2) Can these objective pixel-level features be integrated into multimodal models like CLIP to enhance detection performance while mitigating the unreliability of language-based information? To answer these questions, we conduct a comprehensive exploration of 15 physical features across more than 20 datasets generated by various GANs and diffusion models. We propose a novel feature selection algorithm that identifies five core physical features including Laplacian variance, Sobel statistics, and residual noise variance that exhibit consistent discriminative power across all tested datasets. These features are then converted into text encoded values and integrated with semantic captions to guide image text representation learning in CLIP. Extensive experiments demonstrate that our method achieves state-of-the-art performance on multiple Genimage benchmarks, with near-perfect accuracy (99.8%) on datasets such as Wukong and SDv1.4. By bridging pixel level authenticity with semantic understanding, this work pioneers the use of physically grounded features for trustworthy vision language modeling and opens new directions for mitigating hallucinations and textual inaccuracies in large multimodal models.",
+  "url": "https://arxiv.org/abs/2604.04608v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2603.21526",
+  "title": "VIGIL: Part-Grounded Structured Reasoning for Generalizable Deepfake Detection",
+  "authors": [
+   "Xinghan Li",
+   "Junhao Xu",
+   "Jingjing Chen"
+  ],
+  "published": "2026-03-23",
+  "updated": "2026-06-28",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Multimodal large language models (MLLMs) offer a promising path toward interpretable deepfake detection by generating textual explanations. However, the reasoning process of current MLLM-based methods combines evidence generation and manipulation localization into a unified step. This combination blurs the boundary between faithful observations and hallucinated explanations, leading to unreliable conclusions. Building on this, we present VIGIL, a part-centric structured forensic framework inspired by expert forensic practice through a plan-then-examine pipeline: the model first plans which facial parts warrant inspection based on global visual cues, then examines each part with independently sourced forensic evidence. A stage-gated injection mechanism delivers part-level forensic evidence only during examination, ensuring that part selection remains driven by the model's own perception rather than biased by external signals. We further propose a progressive three-stage training paradigm whose reinforcement learning stage employs part-aware rewards to enforce anatomical validity and evidence--conclusion coherence. To enable rigorous generalizability evaluation, we construct OmniFake, a hierarchical 5-Level benchmark where the model, trained on only three foundational generators, is progressively tested up to in-the-wild social-media data. Extensive experiments on OmniFake and cross-dataset evaluations demonstrate that VIGIL consistently outperforms both expert detectors and concurrent MLLM-based methods across all generalizability levels.",
+  "url": "https://arxiv.org/abs/2603.21526v2",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2603.14220",
+  "title": "FIND: A Simple yet Effective Baseline for Diffusion-Generated Image Detection",
+  "authors": [
+   "Jie Li",
+   "Yingying Feng",
+   "Chi Xie",
+   "Jie Hu",
+   "Lei Tan",
+   "Jiayi Ji"
+  ],
+  "published": "2026-03-15",
+  "updated": "2026-03-15",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The remarkable realism of images generated by diffusion models poses critical detection challenges. Current methods utilize reconstruction error as a discriminative feature, exploiting the observation that real images exhibit higher reconstruction errors when processed through diffusion models. However, these approaches require costly reconstruction computations and depend on specific diffusion models, making their performance highly model-dependent. We identify a fundamental difference: real images are more difficult to fit with Gaussian distributions compared to synthetic ones. In this paper, we propose Forgery Identification via Noise Disturbance (FIND), a novel method that requires only a simple binary classifier. It eliminates reconstruction by directly targeting the core distributional difference between real and synthetic images. Our key operation is to add Gaussian noise to real images during training and label these noisy versions as synthetic. This step allows the classifier to focus on the statistical patterns that distinguish real from synthetic images. We theoretically prove that the noise-augmented real images resemble diffusion-generated images in their ease of Gaussian fitting. Furthermore, simply by adding noise, they still retain visual similarity to the original images, highlighting the most discriminative distribution-related features. The proposed FIND improves performance by 11.7% on the GenImage benchmark while running 126x faster than existing methods. By removing the need for auxiliary diffusion models and reconstruction, it offers a practical, efficient, and generalizable way to detect diffusion-generated content.",
+  "url": "https://arxiv.org/abs/2603.14220v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2603.12208",
+  "title": "ForensicZip: More Tokens are Better but Not Necessary in Forensic Vision-Language Models",
+  "authors": [
+   "Yingxin Lai",
+   "Zitong Yu",
+   "Jun Wang",
+   "Linlin Shen",
+   "Yong Xu",
+   "Xiaochun Cao"
+  ],
+  "published": "2026-03-12",
+  "updated": "2026-03-12",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Multimodal Large Language Models (MLLMs) enable interpretable multimedia forensics by generating textual rationales for forgery detection. However, processing dense visual sequences incurs high computational costs, particularly for high-resolution images and videos. Visual token pruning is a practical acceleration strategy, yet existing methods are largely semantic-driven, retaining salient objects while discarding background regions where manipulation traces such as high-frequency anomalies and temporal jitters often reside. To address this issue, we introduce ForensicZip, a training-free framework that reformulates token compression from a forgery-driven perspective. ForensicZip models temporal token evolution as a Birth-Death Optimal Transport problem with a slack dummy node, quantifying physical discontinuities indicating transient generative artifacts. The forensic scoring further integrates transport-based novelty with high-frequency priors to separate forensic evidence from semantic content under large-ratio compression. Experiments on deepfake and AIGC benchmarks show that at 10\\% token retention, ForensicZip achieves $2.97\\times$ speedup and over 90\\% FLOPs reduction while maintaining state-of-the-art detection performance.",
+  "url": "https://arxiv.org/abs/2603.12208v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2601.15624",
+  "title": "Explainable Deepfake Detection with RL Enhanced Self-Blended Images",
+  "authors": [
+   "Ning Jiang",
+   "Dingheng Zeng",
+   "Yanhong Liu",
+   "Haiyang Yi",
+   "Shijie Yu",
+   "Minghe Weng",
+   "Haifeng Shen",
+   "Ying Li"
+  ],
+  "published": "2026-01-22",
+  "updated": "2026-01-22",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Most prior deepfake detection methods lack explainable outputs. With the growing interest in multimodal large language models (MLLMs), researchers have started exploring their use in interpretable deepfake detection. However, a major obstacle in applying MLLMs to this task is the scarcity of high-quality datasets with detailed forgery attribution annotations, as textual annotation is both costly and challenging - particularly for high-fidelity forged images or videos. Moreover, multiple studies have shown that reinforcement learning (RL) can substantially enhance performance in visual tasks, especially in improving cross-domain generalization. To facilitate the adoption of mainstream MLLM frameworks in deepfake detection with reduced annotation cost, and to investigate the potential of RL in this context, we propose an automated Chain-of-Thought (CoT) data generation framework based on Self-Blended Images, along with an RL-enhanced deepfake detection framework. Extensive experiments validate the effectiveness of our CoT data construction pipeline, tailored reward mechanism, and feedback-driven synthetic data generation approach. Our method achieves performance competitive with state-of-the-art (SOTA) approaches across multiple cross-dataset benchmarks. Implementation details are available at https://github.com/deon1219/rlsbi.",
+  "url": "https://arxiv.org/abs/2601.15624v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2601.08790",
+  "title": "Aggregating Diverse Cue Experts for AI-Generated Image Detection",
+  "authors": [
+   "Lei Tan",
+   "Shuwei Li",
+   "Mohan Kankanhalli",
+   "Robby T. Tan"
+  ],
+  "published": "2026-01-13",
+  "updated": "2026-01-13",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The rapid emergence of image synthesis models poses challenges to the generalization of AI-generated image detectors. However, existing methods often rely on model-specific features, leading to overfitting and poor generalization. In this paper, we introduce the Multi-Cue Aggregation Network (MCAN), a novel framework that integrates different yet complementary cues in a unified network. MCAN employs a mixture-of-encoders adapter to dynamically process these cues, enabling more adaptive and robust feature representation. Our cues include the input image itself, which represents the overall content, and high-frequency components that emphasize edge details. Additionally, we introduce a Chromatic Inconsistency (CI) cue, which normalizes intensity values and captures noise information introduced during the image acquisition process in real images, making these noise patterns more distinguishable from those in AI-generated content. Unlike prior methods, MCAN's novelty lies in its unified multi-cue aggregation framework, which integrates spatial, frequency-domain, and chromaticity-based information for enhanced representation learning. These cues are intrinsically more indicative of real images, enhancing cross-model generalization. Extensive experiments on the GenImage, Chameleon, and UniversalFakeDetect benchmark validate the state-of-the-art performance of MCAN. In the GenImage dataset, MCAN outperforms the best state-of-the-art method by up to 7.4% in average ACC across eight different image generators.",
+  "url": "https://arxiv.org/abs/2601.08790v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2601.00777",
+  "title": "Investigating the Viability of Employing Multi-modal Large Language Models in the Context of Audio Deepfake Detection",
+  "authors": [
+   "Akanksha Chuchra",
+   "Shukesh Reddy",
+   "Sudeepta Mishra",
+   "Abhijit Das",
+   "Abhinav Dhall"
+  ],
+  "published": "2026-01-02",
+  "updated": "2026-01-02",
+  "primary": "cs.SD",
+  "categories": [
+   "cs.SD",
+   "cs.CV"
+  ],
+  "abstract": "While Vision-Language Models (VLMs) and Multimodal Large Language Models (MLLMs) have shown strong generalisation in detecting image and video deepfakes, their use for audio deepfake detection remains largely unexplored. In this work, we aim to explore the potential of MLLMs for audio deepfake detection. Combining audio inputs with a range of text prompts as queries to find out the viability of MLLMs to learn robust representations across modalities for audio deepfake detection. Therefore, we attempt to explore text-aware and context-rich, question-answer based prompts with binary decisions. We hypothesise that such a feature-guided reasoning will help in facilitating deeper multimodal understanding and enable robust feature learning for audio deepfake detection. We evaluate the performance of two MLLMs, Qwen2-Audio-7B-Instruct and SALMONN, in two evaluation modes: (a) zero-shot and (b) fine-tuned. Our experiments demonstrate that combining audio with a multi-prompt approach could be a viable way forward for audio deepfake detection. Our experiments show that the models perform poorly without task-specific training and struggle to generalise to out-of-domain data. However, they achieve good performance on in-domain data with minimal supervision, indicating promising potential for audio deepfake detection.",
+  "url": "https://arxiv.org/abs/2601.00777v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2512.21695",
+  "title": "FUSE: Unifying Spectral and Semantic Cues for Robust AI-Generated Image Detection",
+  "authors": [
+   "Md. Zahid Hossain",
+   "Most. Sharmin Sultana Samu",
+   "Md. Kamrozzaman Bhuiyan",
+   "Farhad Uz Zaman",
+   "Md. Rakibul Islam"
+  ],
+  "published": "2025-12-25",
+  "updated": "2025-12-25",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The fast evolution of generative models has heightened the demand for reliable detection of AI-generated images. To tackle this challenge, we introduce FUSE, a hybrid system that combines spectral features extracted through Fast Fourier Transform with semantic features obtained from the CLIP's Vision encoder. The features are fused into a joint representation and trained progressively in two stages. Evaluations on GenImage, WildFake, DiTFake, GPT-ImgEval and Chameleon datasets demonstrate strong generalization across multiple generators. Our FUSE (Stage 1) model demonstrates state-of-the-art results on the Chameleon benchmark. It also attains 91.36% mean accuracy on the GenImage dataset, 88.71% accuracy across all tested generators, and a mean Average Precision of 94.96%. Stage 2 training further improves performance for most generators. Unlike existing methods, which often perform poorly on high-fidelity images in Chameleon, our approach maintains robustness across diverse generators. These findings highlight the benefits of integrating spectral and semantic features for generalized detection of images generated by AI.",
+  "url": "https://arxiv.org/abs/2512.21695v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2512.10652",
+  "title": "TriDF: Evaluating Perception, Detection, and Hallucination for Interpretable DeepFake Detection",
+  "authors": [
+   "Jian-Yu Jiang-Lin",
+   "Kang-Yang Huang",
+   "Ling Zou",
+   "Ling Lo",
+   "Sheng-Ping Yang",
+   "Yu-Wen Tseng",
+   "Kun-Hsiang Lin",
+   "Chia-Ling Chen",
+   "Yu-Ting Ta",
+   "Yan-Tsung Wang",
+   "Po-Ching Chen",
+   "Hongxia Xie",
+   "Hong-Han Shuai",
+   "Wen-Huang Cheng"
+  ],
+  "published": "2025-12-11",
+  "updated": "2026-03-28",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.CR"
+  ],
+  "abstract": "Advances in generative modeling have made it increasingly easy to fabricate realistic portrayals of individuals, creating serious risks for security, communication, and public trust. Detecting such person-driven manipulations requires systems that not only distinguish altered content from authentic media but also provide clear and reliable reasoning. In this paper, we introduce TriDF, a comprehensive benchmark for interpretable DeepFake detection. TriDF contains high-quality forgeries from advanced synthesis models, covering 16 DeepFake types across image, video, and audio modalities. The benchmark evaluates three key aspects: Perception, which measures the ability of a model to identify fine-grained manipulation artifacts using human-annotated evidence; Detection, which assesses classification performance across diverse forgery families and generators; and Hallucination, which quantifies the reliability of model-generated explanations. Experiments on state-of-the-art multimodal large language models show that accurate perception is essential for reliable detection, but hallucination can severely disrupt decision-making, revealing the interdependence of these three aspects. TriDF provides a unified framework for understanding the interaction between detection accuracy, evidence identification, and explanation reliability, offering a foundation for building trustworthy systems that address real-world synthetic media threats.",
+  "url": "https://arxiv.org/abs/2512.10652v3",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2511.14259",
+  "title": "ManipShield: A Unified Framework for Image Manipulation Detection, Localization and Explanation",
+  "authors": [
+   "Zitong Xu",
+   "Huiyu Duan",
+   "Xiaoyu Wang",
+   "Zhaolin Cai",
+   "Kaiwei Zhang",
+   "Xiongkuo Min",
+   "Guangtao Zhai"
+  ],
+  "published": "2025-11-18",
+  "updated": "2026-10-13",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "With the rapid advancement of generative models, powerful image editing methods now enable diverse and highly realistic image manipulations that far surpass traditional deepfake techniques, posing new challenges for manipulation detection. Existing image manipulation detection and localization (IMDL) benchmarks suffer from limited content diversity, narrow generative-model coverage, and insufficient interpretability, which hinders the generalization and explanation capabilities of current manipulation detection methods. To address these limitations, we introduce \\textbf{ManipBench}, a large-scale benchmark for image manipulation detection and localization focusing on AI-edited images. ManipBench contains over 450K manipulated images produced by 25 state-of-the-art image editing models across 12 manipulation categories, among which 100K images are further annotated with bounding boxes, judgment cues, and textual explanations to support interpretable detection. Building upon ManipBench, we propose \\textbf{ManipShield}, an all-in-one model based on a Multimodal Large Language Model (MLLM) that leverages contrastive LoRA fine-tuning and task-specific decoders to achieve unified image manipulation detection, localization, and explanation. Extensive experiments on ManipBench and several public datasets demonstrate that ManipShield achieves state-of-the-art performance and exhibits strong generality to unseen manipulation models. The project is available at https://github.com/IntMeGroup/ManipShield.",
+  "url": "https://arxiv.org/abs/2511.14259v4",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2511.13442",
+  "title": "Unlocking the Forgery Detection Potential of Vanilla MLLMs: A Novel Training-Free Pipeline",
+  "authors": [
+   "Rui Zuo",
+   "Qinyue Tong",
+   "Zhe-Ming Lu",
+   "Ziqian Lu"
+  ],
+  "published": "2025-11-17",
+  "updated": "2025-11-18",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "With the rapid advancement of artificial intelligence-generated content (AIGC) technologies, including multimodal large language models (MLLMs) and diffusion models, image generation and manipulation have become remarkably effortless. Existing image forgery detection and localization (IFDL) methods often struggle to generalize across diverse datasets and offer limited interpretability. Nowadays, MLLMs demonstrate strong generalization potential across diverse vision-language tasks, and some studies introduce this capability to IFDL via large-scale training. However, such approaches cost considerable computational resources, while failing to reveal the inherent generalization potential of vanilla MLLMs to address this problem. Inspired by this observation, we propose Foresee, a training-free MLLM-based pipeline tailored for image forgery analysis. It eliminates the need for additional training and enables a lightweight inference process, while surpassing existing MLLM-based methods in both tamper localization accuracy and the richness of textual explanations. Foresee employs a type-prior-driven strategy and utilizes a Flexible Feature Detector (FFD) module to specifically handle copy-move manipulations, thereby effectively unleashing the potential of vanilla MLLMs in the forensic domain. Extensive experiments demonstrate that our approach simultaneously achieves superior localization accuracy and provides more comprehensive textual explanations. Moreover, Foresee exhibits stronger generalization capability, outperforming existing IFDL methods across various tampering types, including copy-move, splicing, removal, local enhancement, deepfake, and AIGC-based editing. The code will be released in the final version.",
+  "url": "https://arxiv.org/abs/2511.13442v2",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2511.12404",
+  "title": "SynthGuard: An Open Platform for Detecting AI-Generated Multimedia with Multimodal LLMs",
+  "authors": [
+   "Shail Desai",
+   "Aditya Pawar",
+   "Li Lin",
+   "Xin Wang",
+   "Shu Hu"
+  ],
+  "published": "2025-11-16",
+  "updated": "2025-11-16",
+  "primary": "cs.MM",
+  "categories": [
+   "cs.MM",
+   "cs.AI",
+   "cs.SD"
+  ],
+  "abstract": "Artificial Intelligence (AI) has made it possible for anyone to create images, audio, and video with unprecedented ease, enriching education, communication, and creative expression. At the same time, the rapid rise of AI-generated media has introduced serious risks, including misinformation, identity misuse, and the erosion of public trust as synthetic content becomes increasingly indistinguishable from real media. Although deepfake detection has advanced, many existing tools remain closed-source, limited in modality, or lacking transparency and educational value, making it difficult for users to understand how detection decisions are made. To address these gaps, we introduce SynthGuard, an open, user-friendly platform for detecting and analyzing AI-generated multimedia using both traditional detectors and multimodal large language models (MLLMs). SynthGuard provides explainable inference, unified image and audio support, and an interactive interface designed to make forensic analysis accessible to researchers, educators, and the public. The SynthGuard platform is available at: https://in-engr-nova.it.purdue.edu/",
+  "url": "https://arxiv.org/abs/2511.12404v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2511.00181",
+  "title": "From Evidence to Verdict: An Agent-Based Forensic Framework for AI-Generated Image Detection",
+  "authors": [
+   "Mengfei Liang",
+   "Yiting Qu",
+   "Yukun Jiang",
+   "Michael Backes",
+   "Yang Zhang"
+  ],
+  "published": "2025-10-31",
+  "updated": "2026-04-07",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.CR"
+  ],
+  "abstract": "The rapid evolution of AI-generated images poses growing challenges to information integrity and media authenticity. Existing detection approaches face limitations in robustness, interpretability, and generalization across diverse generative models, particularly when relying on a single source of visual evidence. We introduce AIFo (Agent-based Image Forensics), a training-free framework that formulates AI-generated image detection as a multi-stage forensic analysis process through multi-agent collaboration. The framework integrates a set of forensic tools, including reverse image search, metadata extraction, pre-trained classifiers, and vision-language model analysis, and resolves insufficient or conflicting evidence through a structured multi-agent debate mechanism. An optional memory-augmented module further enables the framework to incorporate information from historical cases. We evaluate AIFo on a benchmark of 6,000 images spanning controlled laboratory settings and challenging real-world scenarios, where it achieves 97.05% accuracy and consistently outperforms traditional classifiers and strong vision-language model baselines. These findings demonstrate the effectiveness of agent-based procedural reasoning for AI-generated image detection.",
+  "url": "https://arxiv.org/abs/2511.00181v2",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2510.27602",
+  "title": "Who Made This? Fake Detection and Source Attribution with Diffusion Features",
+  "authors": [
+   "Simone Bonechi",
+   "Paolo Andreini",
+   "Barbara Toniella Corradini"
+  ],
+  "published": "2025-10-31",
+  "updated": "2026-03-10",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The rapid rise of generative models has yielded synthetic images of striking realism, blurring the line between real and fake content. As novel models proliferate, detectors must go beyond mere fake identification to robustly generalise across unseen generators and synthetic content. We introduce FRIDA (Fake image Recognition and source Identification via Diffusion features Analysis), a lightweight, data-efficient framework that uses features from a pre-trained Stable Diffusion Model to detect and attribute AI-generated images. Through an in-depth analysis of how data from different generators are encoded across diffusion U-Net layers, we propose a method that (i) detects synthetic images using a training-free $k$-Nearest Neighbour approach and (ii) performs source model attribution via a compact neural classifier. On the GenImage benchmark, FRIDA achieves state-of-the-art cross-generator detection with limited data while maintaining robust source model attribution capabilities. These results establish diffusion features as a reliable framework for AI-generated image forensics.",
+  "url": "https://arxiv.org/abs/2510.27602v2",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2510.20531",
+  "title": "Fake-in-Facext: Towards Fine-Grained Explainable DeepFake Analysis",
+  "authors": [
+   "Lixiong Qin",
+   "Yang Zhang",
+   "Mei Wang",
+   "Jiani Hu",
+   "Weihong Deng",
+   "Weiran Xu"
+  ],
+  "published": "2025-10-23",
+  "updated": "2025-10-23",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "The advancement of Multimodal Large Language Models (MLLMs) has bridged the gap between vision and language tasks, enabling the implementation of Explainable DeepFake Analysis (XDFA). However, current methods suffer from a lack of fine-grained awareness: the description of artifacts in data annotation is unreliable and coarse-grained, and the models fail to support the output of connections between textual forgery explanations and the visual evidence of artifacts, as well as the input of queries for arbitrary facial regions. As a result, their responses are not sufficiently grounded in Face Visual Context (Facext). To address this limitation, we propose the Fake-in-Facext (FiFa) framework, with contributions focusing on data annotation and model construction. We first define a Facial Image Concept Tree (FICT) to divide facial images into fine-grained regional concepts, thereby obtaining a more reliable data annotation pipeline, FiFa-Annotator, for forgery explanation. Based on this dedicated data annotation, we introduce a novel Artifact-Grounding Explanation (AGE) task, which generates textual forgery explanations interleaved with segmentation masks of manipulated artifacts. We propose a unified multi-task learning architecture, FiFa-MLLM, to simultaneously support abundant multimodal inputs and outputs for fine-grained Explainable DeepFake Analysis. With multiple auxiliary supervision tasks, FiFa-MLLM can outperform strong baselines on the AGE task and achieve SOTA performance on existing XDFA datasets. The code and data will be made open-source at https://github.com/lxq1000/Fake-in-Facext.",
+  "url": "https://arxiv.org/abs/2510.20531v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2510.16556",
+  "title": "Fit for Purpose? Deepfake Detection in the Real World",
+  "authors": [
+   "Guangyu Lin",
+   "Li Lin",
+   "Christina P. Walker",
+   "Daniel S. Schiff",
+   "Shu Hu"
+  ],
+  "published": "2025-10-18",
+  "updated": "2025-10-30",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The rapid proliferation of AI-generated content, driven by advances in generative adversarial networks, diffusion models, and multimodal large language models, has made the creation and dissemination of synthetic media effortless, heightening the risks of misinformation, particularly political deepfakes that distort truth and undermine trust in political institutions. In turn, governments, research institutions, and industry have strongly promoted deepfake detection initiatives as solutions. Yet, most existing models are trained and validated on synthetic, laboratory-controlled datasets, limiting their generalizability to the kinds of real-world political deepfakes circulating on social platforms that affect the public. In this work, we introduce the first systematic benchmark based on the Political Deepfakes Incident Database, a curated collection of real-world political deepfakes shared on social media since 2018. Our study includes a systematic evaluation of state-of-the-art deepfake detectors across academia, government, and industry. We find that the detectors from academia and government perform relatively poorly. While paid detection tools achieve relatively higher performance than free-access models, all evaluated detectors struggle to generalize effectively to authentic political deepfakes, and are vulnerable to simple manipulations, especially in the video domain. Results urge the need for politically contextualized deepfake detection frameworks to better safeguard the public in real-world settings.",
+  "url": "https://arxiv.org/abs/2510.16556v2",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2510.16442",
+  "title": "EDVD-LLaMA: Explainable Deepfake Video Detection via Multimodal Large Language Model Reasoning",
+  "authors": [
+   "Haoran Sun",
+   "Chen Cai",
+   "Huiping Zhuang",
+   "Kong Aik Lee",
+   "Lap-Pui Chau",
+   "Yi Wang"
+  ],
+  "published": "2025-10-18",
+  "updated": "2026-11-16",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "The rapid development of deepfake video technology has not only facilitated artistic creation but also made it easier to spread misinformation, which is increasingly difficult to identify. Traditional deepfake video detection (DVD) methods face issues such as a lack of transparency in their principles and insufficient generalization capabilities to cope with evolving forgery techniques. This highlights an urgent need for detectors that can identify forged content and provide verifiable reasoning explanations. This paper proposes the explainable deepfake video detection (EDVD) task and designs the EDVD-LLaMA multimodal, a large language model (MLLM) reasoning framework, which provides traceable reasoning processes alongside accurate detection results and trustworthy explanations. Our approach first incorporates a Spatio-Temporal Subtle Information Tokenization (ST-SIT) to extract and fuse global and local cross-frame deepfake features, providing rich spatio-temporal semantic information input for MLLM reasoning. Second, we construct a Fine-grained Multimodal Chain-of-Thought (Fg-MCoT) mechanism, which introduces facial feature data as hard constraints during the reasoning process to achieve pixel-level spatio-temporal video localization, suppress hallucinated outputs, and enhance the reliability of the chain of thought. In addition, we build an Explainable Reasoning FF++ benchmark dataset (ER-FF++set), leveraging structured data to annotate videos and ensure quality control, thereby supporting dual supervision for reasoning and detection. Extensive experiments demonstrate that EDVD-LLaMA achieves outstanding performance and robustness in terms of detection accuracy, explainability, and its ability to handle cross-forgery methods and cross-dataset scenarios. Compared to previous DVD methods, it provides a more explainable and superior solution.",
+  "url": "https://arxiv.org/abs/2510.16442v3",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2510.14230",
+  "title": "LOTA: Bit-Planes Guided AI-Generated Image Detection",
+  "authors": [
+   "Hongsong Wang",
+   "Renxi Cheng",
+   "Yang Zhang",
+   "Chaolei Han",
+   "Jie Gui"
+  ],
+  "published": "2025-10-16",
+  "updated": "2025-10-16",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The rapid advancement of GAN and Diffusion models makes it more difficult to distinguish AI-generated images from real ones. Recent studies often use image-based reconstruction errors as an important feature for determining whether an image is AI-generated. However, these approaches typically incur high computational costs and also fail to capture intrinsic noisy features present in the raw images. To solve these problems, we innovatively refine error extraction by using bit-plane-based image processing, as lower bit planes indeed represent noise patterns in images. We introduce an effective bit-planes guided noisy image generation and exploit various image normalization strategies, including scaling and thresholding. Then, to amplify the noise signal for easier AI-generated image detection, we design a maximum gradient patch selection that applies multi-directional gradients to compute the noise score and selects the region with the highest score. Finally, we propose a lightweight and effective classification head and explore two different structures: noise-based classifier and noise-guided classifier. Extensive experiments on the GenImage benchmark demonstrate the outstanding performance of our method, which achieves an average accuracy of \\textbf{98.9\\%} (\\textbf{11.9}\\%~$\\uparrow$) and shows excellent cross-generator generalization capability. Particularly, our method achieves an accuracy of over 98.2\\% from GAN to Diffusion and over 99.2\\% from Diffusion to GAN. Moreover, it performs error extraction at the millisecond level, nearly a hundred times faster than existing methods. The code is at https://github.com/hongsong-wang/LOTA.",
+  "url": "https://arxiv.org/abs/2510.14230v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2509.26272",
+  "title": "PRPO: Paragraph-level Policy Optimization for Vision-Language Deepfake Detection",
+  "authors": [
+   "Tuan Nguyen",
+   "Naseem Khan",
+   "Khang Tran",
+   "NhatHai Phan",
+   "Issa Khalil"
+  ],
+  "published": "2025-09-30",
+  "updated": "2026-05-08",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG"
+  ],
+  "abstract": "The rapid rise of synthetic media has made deepfake detection a critical challenge for online safety and trust. Progress remains constrained by the scarcity of large, high-quality datasets. Although multimodal large language models (LLMs) exhibit strong reasoning capabilities, their performance on deepfake detection is poor, often producing explanations that are misaligned with visual evidence or hallucinatory. To address this limitation, we introduce a reasoning-annotated dataset for deepfake detection and propose Paragraph-level Relative Policy Optimization (PRPO), a reinforcement learning algorithm that aligns LLM reasoning with image content at the paragraph level. Experiments show that PRPO improves detection accuracy by a wide margin and achieves the highest reasoning score of 4.55/5.0. Ablation studies further demonstrate that PRPO significantly outperforms GRPO under test-time conditions. These results underscore the importance of grounding multimodal reasoning in visual evidence to enable more reliable and interpretable deepfake detection.",
+  "url": "https://arxiv.org/abs/2509.26272v3",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2509.19841",
+  "title": "ThinkFake: Reasoning in Multimodal Large Language Models for AI-Generated Image Detection",
+  "authors": [
+   "Tai-Ming Huang",
+   "Wei-Tung Lin",
+   "Kai-Lung Hua",
+   "Wen-Huang Cheng",
+   "Junichi Yamagishi",
+   "Jun-Cheng Chen"
+  ],
+  "published": "2025-09-24",
+  "updated": "2025-09-24",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The increasing realism of AI-generated images has raised serious concerns about misinformation and privacy violations, highlighting the urgent need for accurate and interpretable detection methods. While existing approaches have made progress, most rely on binary classification without explanations or depend heavily on supervised fine-tuning, resulting in limited generalization. In this paper, we propose ThinkFake, a novel reasoning-based and generalizable framework for AI-generated image detection. Our method leverages a Multimodal Large Language Model (MLLM) equipped with a forgery reasoning prompt and is trained using Group Relative Policy Optimization (GRPO) reinforcement learning with carefully designed reward functions. This design enables the model to perform step-by-step reasoning and produce interpretable, structured outputs. We further introduce a structured detection pipeline to enhance reasoning quality and adaptability. Extensive experiments show that ThinkFake outperforms state-of-the-art methods on the GenImage benchmark and demonstrates strong zero-shot generalization on the challenging LOKI benchmark. These results validate our framework's effectiveness and robustness. Code will be released upon acceptance.",
+  "url": "https://arxiv.org/abs/2509.19841v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2509.15270",
+  "title": "PRISM: Phase-enhanced Radial-based Image Signature Mapping framework for fingerprinting AI-generated images",
+  "authors": [
+   "Emanuele Ricco",
+   "Elia Onofri",
+   "Lorenzo Cima",
+   "Stefano Cresci",
+   "Roberto Di Pietro"
+  ],
+  "published": "2025-09-18",
+  "updated": "2025-09-18",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "A critical need has emerged for generative AI: attribution methods. That is, solutions that can identify the model originating AI-generated content. This feature, generally relevant in multimodal applications, is especially sensitive in commercial settings where users subscribe to paid proprietary services and expect guarantees about the source of the content they receive. To address these issues, we introduce PRISM, a scalable Phase-enhanced Radial-based Image Signature Mapping framework for fingerprinting AI-generated images. PRISM is based on a radial reduction of the discrete Fourier transform that leverages amplitude and phase information to capture model-specific signatures. The output of the above process is subsequently clustered via linear discriminant analysis to achieve reliable model attribution in diverse settings, even if the model's internal details are inaccessible. To support our work, we construct PRISM-36K, a novel dataset of 36,000 images generated by six text-to-image GAN- and diffusion-based models. On this dataset, PRISM achieves an attribution accuracy of 92.04%. We additionally evaluate our method on four benchmarks from the literature, reaching an average accuracy of 81.60%. Finally, we evaluate our methodology also in the binary task of detecting real vs fake images, achieving an average accuracy of 88.41%. We obtain our best result on GenImage with an accuracy of 95.06%, whereas the original benchmark achieved 82.20%. Our results demonstrate the effectiveness of frequency-domain fingerprinting for cross-architecture and cross-dataset model attribution, offering a viable solution for enforcing accountability and trust in generative AI systems.",
+  "url": "https://arxiv.org/abs/2509.15270v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2509.10250",
+  "title": "GAMMA: Generalizable Alignment via Multi-task and Manipulation-Augmented Training for AI-Generated Image Detection",
+  "authors": [
+   "Haozhen Yan",
+   "Yan Hong",
+   "Suning Lang",
+   "Jiahui Zhan",
+   "Yikun Ji",
+   "Yujie Gao",
+   "Huijia Zhu",
+   "Jun Lan",
+   "Jianfu Zhang"
+  ],
+  "published": "2025-09-12",
+  "updated": "2026-01-23",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "With generative models becoming increasingly sophisticated and diverse, detecting AI-generated images has become increasingly challenging. While existing AI-genereted Image detectors achieve promising performance on in-distribution generated images, their generalization to unseen generative models remains limited. This limitation is largely attributed to their reliance on generation-specific artifacts, such as stylistic priors and compression patterns. To address these limitations, we propose GAMMA, a novel training framework designed to reduce domain bias and enhance semantic alignment. GAMMA introduces diverse manipulation strategies, such as inpainting-based manipulation and semantics-preserving perturbations, to ensure consistency between manipulated and authentic content. We employ multi-task supervision with dual segmentation heads and a classification head, enabling pixel-level source attribution across diverse generative domains. In addition, a reverse cross-attention mechanism is introduced to allow the segmentation heads to guide and correct biased representations in the classification branch. Our method achieves state-of-the-art generalization performance on the GenImage benchmark, imporving accuracy by 5.8%, but also maintains strong robustness on newly released generative model such as GPT-4o.",
+  "url": "https://arxiv.org/abs/2509.10250v2",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2509.09172",
+  "title": "Bridging the Gap Between Ideal and Real-world Evaluation: Benchmarking AI-Generated Image Detection in Challenging Scenarios",
+  "authors": [
+   "Chunxiao Li",
+   "Xiaoxiao Wang",
+   "Meiling Li",
+   "Boming Miao",
+   "Peng Sun",
+   "Yunjian Zhang",
+   "Xiangyang Ji",
+   "Yao Zhu"
+  ],
+  "published": "2025-09-11",
+  "updated": "2025-09-11",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "With the rapid advancement of generative models, highly realistic image synthesis has posed new challenges to digital security and media credibility. Although AI-generated image detection methods have partially addressed these concerns, a substantial research gap remains in evaluating their performance under complex real-world conditions. This paper introduces the Real-World Robustness Dataset (RRDataset) for comprehensive evaluation of detection models across three dimensions: 1) Scenario Generalization: RRDataset encompasses high-quality images from seven major scenarios (War and Conflict, Disasters and Accidents, Political and Social Events, Medical and Public Health, Culture and Religion, Labor and Production, and everyday life), addressing existing dataset gaps from a content perspective. 2) Internet Transmission Robustness: examining detector performance on images that have undergone multiple rounds of sharing across various social media platforms. 3) Re-digitization Robustness: assessing model effectiveness on images altered through four distinct re-digitization methods. We benchmarked 17 detectors and 10 vision-language models (VLMs) on RRDataset and conducted a large-scale human study involving 192 participants to investigate human few-shot learning capabilities in detecting AI-generated images. The benchmarking results reveal the limitations of current AI detection methods under real-world conditions and underscore the importance of drawing on human adaptability to develop more robust detection algorithms.",
+  "url": "https://arxiv.org/abs/2509.09172v1",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2508.13223",
+  "title": "MIRAGE: Towards AI-Generated Image Detection in the Wild",
+  "authors": [
+   "Cheng Xia",
+   "Manxi Lin",
+   "Jiexiang Tan",
+   "Xiaoxiong Du",
+   "Yang Qiu",
+   "Junjun Zheng",
+   "Xiangheng Kong",
+   "Yuning Jiang",
+   "Bo Zheng"
+  ],
+  "published": "2025-08-17",
+  "updated": "2025-08-17",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "The spreading of AI-generated images (AIGI), driven by advances in generative AI, poses a significant threat to information security and public trust. Existing AIGI detectors, while effective against images in clean laboratory settings, fail to generalize to in-the-wild scenarios. These real-world images are noisy, varying from ``obviously fake\" images to realistic ones derived from multiple generative models and further edited for quality control. We address in-the-wild AIGI detection in this paper. We introduce Mirage, a challenging benchmark designed to emulate the complexity of in-the-wild AIGI. Mirage is constructed from two sources: (1) a large corpus of Internet-sourced AIGI verified by human experts, and (2) a synthesized dataset created through the collaboration between multiple expert generators, closely simulating the realistic AIGI in the wild. Building on this benchmark, we propose Mirage-R1, a vision-language model with heuristic-to-analytic reasoning, a reflective reasoning mechanism for AIGI detection. Mirage-R1 is trained in two stages: a supervised-fine-tuning cold start, followed by a reinforcement learning stage. By further adopting an inference-time adaptive thinking strategy, Mirage-R1 is able to provide either a quick judgment or a more robust and accurate conclusion, effectively balancing inference speed and performance. Extensive experiments show that our model leads state-of-the-art detectors by 5% and 10% on Mirage and the public benchmark, respectively. The benchmark and code will be made publicly available.",
+  "url": "https://arxiv.org/abs/2508.13223v1",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2508.09487",
+  "title": "Semantic-Aware Reconstruction Error for Detecting AI-Generated Images",
+  "authors": [
+   "Ju Yeon Kang",
+   "Jaehong Park",
+   "Semin Kim",
+   "Ji Won Yoon",
+   "Nam Soo Kim"
+  ],
+  "published": "2025-08-13",
+  "updated": "2026-03-12",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Recently, AI-generated image detection has gained increasing attention, as the rapid advancement of image generation technologies has raised serious concerns about their potential misuse. While existing detection methods have achieved promising results, their performance often degrades significantly when facing fake images from unseen, out-of-distribution (OOD) generative models, since they primarily rely on model-specific artifacts and thus overfit to the models used for training. To address this limitation, we propose a novel representation, namely Semantic-Aware Reconstruction Error (SARE), that measures the semantic difference between an image and its caption-guided reconstruction. The key hypothesis behind SARE is that real images, whose captions often fail to fully capture their complex visual content, may undergo noticeable semantic shifts during the caption-guided reconstruction process. In contrast, fake images, which closely align with their captions, show minimal semantic changes. By quantifying these semantic shifts, SARE provides a robust and discriminative feature for detecting fake images across diverse generative models. Additionally, we introduce a fusion module that integrates SARE into the backbone detector via a cross-attention mechanism. Image features attend to semantic representations extracted from SARE, enabling the model to adaptively leverage semantic information. Experimental results demonstrate that the proposed method achieves strong generalization, outperforming existing baselines on benchmarks including GenImage and ForenSynths. We further validate the effectiveness of caption guidance through a detailed analysis of semantic shifts, confirming its ability to enhance detection robustness.",
+  "url": "https://arxiv.org/abs/2508.09487v3",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2508.03967",
+  "title": "RAVID: Retrieval-Augmented Visual Detection: A Knowledge-Driven Approach for AI-Generated Image Identification",
+  "authors": [
+   "Mamadou Keita",
+   "Wassim Hamidouche",
+   "Hessen Bougueffa Eutamene",
+   "Abdelmalik Taleb-Ahmed",
+   "Abdenour Hadid"
+  ],
+  "published": "2025-08-05",
+  "updated": "2025-08-05",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.CR",
+   "cs.IR"
+  ],
+  "abstract": "In this paper, we introduce RAVID, the first framework for AI-generated image detection that leverages visual retrieval-augmented generation (RAG). While RAG methods have shown promise in mitigating factual inaccuracies in foundation models, they have primarily focused on text, leaving visual knowledge underexplored. Meanwhile, existing detection methods, which struggle with generalization and robustness, often rely on low-level artifacts and model-specific features, limiting their adaptability. To address this, RAVID dynamically retrieves relevant images to enhance detection. Our approach utilizes a fine-tuned CLIP image encoder, RAVID CLIP, enhanced with category-related prompts to improve representation learning. We further integrate a vision-language model (VLM) to fuse retrieved images with the query, enriching the input and improving accuracy. Given a query image, RAVID generates an embedding using RAVID CLIP, retrieves the most relevant images from a database, and combines these with the query image to form an enriched input for a VLM (e.g., Qwen-VL or Openflamingo). Experiments on the UniversalFakeDetect benchmark, which covers 19 generative models, show that RAVID achieves state-of-the-art performance with an average accuracy of 93.85%. RAVID also outperforms traditional methods in terms of robustness, maintaining high accuracy even under image degradations such as Gaussian blur and JPEG compression. Specifically, RAVID achieves an average accuracy of 80.27% under degradation conditions, compared to 63.44% for the state-of-the-art model C2P-CLIP, demonstrating consistent improvements in both Gaussian blur and JPEG compression scenarios. The code will be publicly available upon acceptance.",
+  "url": "https://arxiv.org/abs/2508.03967v1",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2507.05162",
+  "title": "LAID: Lightweight AI-Generated Image Detection in Spatial and Spectral Domains",
+  "authors": [
+   "Nicholas Chivaran",
+   "Jianbing Ni"
+  ],
+  "published": "2025-07-07",
+  "updated": "2025-07-07",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.CR"
+  ],
+  "abstract": "The recent proliferation of photorealistic AI-generated images (AIGI) has raised urgent concerns about their potential misuse, particularly on social media platforms. Current state-of-the-art AIGI detection methods typically rely on large, deep neural architectures, creating significant computational barriers to real-time, large-scale deployment on platforms like social media. To challenge this reliance on computationally intensive models, we introduce LAID, the first framework -- to our knowledge -- that benchmarks and evaluates the detection performance and efficiency of off-the-shelf lightweight neural networks. In this framework, we comprehensively train and evaluate selected models on a representative subset of the GenImage dataset across spatial, spectral, and fusion image domains. Our results demonstrate that lightweight models can achieve competitive accuracy, even under adversarial conditions, while incurring substantially lower memory and computation costs compared to current state-of-the-art methods. This study offers valuable insight into the trade-off between efficiency and performance in AIGI detection and lays a foundation for the development of practical, scalable, and trustworthy detection systems. The source code of LAID can be found at: https://github.com/nchivar/LAID.",
+  "url": "https://arxiv.org/abs/2507.05162v1",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2507.03054",
+  "title": "LATTE: Latent Trajectory Embedding for Diffusion-Generated Image Detection",
+  "authors": [
+   "Ana Vasilcoiu",
+   "Ivona Najdenkoska",
+   "Zeno Geradts",
+   "Marcel Worring"
+  ],
+  "published": "2025-07-03",
+  "updated": "2025-09-29",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "The rapid advancement of diffusion-based image generators has made it increasingly difficult to distinguish generated from real images. This erodes trust in digital media, making it critical to develop generated image detectors that remain reliable across different generators. While recent approaches leverage diffusion denoising cues, they typically rely on single-step reconstruction errors and overlook the sequential nature of the denoising process. In this work, we propose LATTE - LATent Trajectory Embedding - a novel approach that models the evolution of latent embeddings across multiple denoising steps. Instead of treating each denoising step in isolation, LATTE captures the trajectory of these representations, revealing subtle and discriminative patterns that distinguish real from generated images. Experiments on several benchmarks, such as GenImage, Chameleon, and Diffusion Forensics, show that LATTE achieves superior performance, especially in challenging cross-generator and cross-dataset scenarios, highlighting the potential of latent trajectory modeling. The code is available on the following link: https://github.com/AnaMVasilcoiu/LATTE-Diffusion-Detector.",
+  "url": "https://arxiv.org/abs/2507.03054v2",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2506.00979",
+  "title": "Ivy-Fake: A Unified Explainable Framework and Benchmark for Image and Video AIGC Detection",
+  "authors": [
+   "Changjiang Jiang",
+   "Wenhui Dong",
+   "Zhonghao Zhang",
+   "Fengchang Yu",
+   "Wei Peng",
+   "Xinbin Yuan",
+   "Yifei Bi",
+   "Ming Zhao",
+   "Zian Zhou",
+   "Chenyang Si",
+   "Caifeng Shan"
+  ],
+  "published": "2025-06-01",
+  "updated": "2026-05-05",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "The rapid development of Artificial Intelligence Generated Content (AIGC) techniques has enabled the creation of high-quality synthetic content, but it also raises significant security concerns. Current detection methods face two major limitations: (1) the lack of multidimensional explainable datasets for generated images and videos. Existing open-source datasets (e.g., WildFake, GenVideo) rely on oversimplified binary annotations, which restrict the explainability and trustworthiness of trained detectors. (2) Prior MLLM-based forgery detectors (e.g., FakeVLM) exhibit insufficiently fine-grained interpretability in their step-by-step reasoning, which hinders reliable localization and explanation. To address these challenges, we introduce Ivy-Fake, the first large-scale multimodal benchmark for explainable AIGC detection. It consists of over 106K richly annotated training samples (images and videos) and 5,000 manually verified evaluation examples, sourced from multiple generative models and real world datasets through a carefully designed pipeline to ensure both diversity and quality. Furthermore, we propose Ivy-xDetector, a reinforcement learning model based on Group Relative Policy Optimization (GRPO), capable of producing explainable reasoning chains and achieving robust performance across multiple synthetic content detection benchmarks. Extensive experiments demonstrate the superiority of our dataset and confirm the effectiveness of our approach. Notably, our method improves performance on GenImage from 86.88% to 96.32%, surpassing prior state-of-the-art methods by a clear margin.",
+  "url": "https://arxiv.org/abs/2506.00979v6",
+  "query": "all:GenImage AND all:benchmark"
+ },
+ {
+  "id": "2505.19582",
+  "title": "Guard Me If You Know Me: Protecting Specific Face-Identity from Deepfakes",
+  "authors": [
+   "Kaiqing Lin",
+   "Zhiyuan Yan",
+   "Ke-Yue Zhang",
+   "Li Hao",
+   "Yue Zhou",
+   "Yuzhen Lin",
+   "Weixiang Li",
+   "Taiping Yao",
+   "Shouhong Ding",
+   "Bin Li"
+  ],
+  "published": "2025-05-26",
+  "updated": "2025-12-03",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Securing personal identity against deepfake attacks is increasingly critical in the digital age, especially for celebrities and political figures whose faces are easily accessible and frequently targeted. Most existing deepfake detection methods focus on general-purpose scenarios and often ignore the valuable prior knowledge of known facial identities, e.g., \"VIP individuals\" whose authentic facial data are already available. In this paper, we propose \\textbf{VIPGuard}, a unified multimodal framework designed to capture fine-grained and comprehensive facial representations of a given identity, compare them against potentially fake or similar-looking faces, and reason over these comparisons to make accurate and explainable predictions. Specifically, our framework consists of three main stages. First, fine-tune a multimodal large language model (MLLM) to learn detailed and structural facial attributes. Second, we perform identity-level discriminative learning to enable the model to distinguish subtle differences between highly similar faces, including real and fake variations. Finally, we introduce user-specific customization, where we model the unique characteristics of the target face identity and perform semantic reasoning via MLLM to enable personalized and explainable deepfake detection. Our framework shows clear advantages over previous detection works, where traditional detectors mainly rely on low-level visual cues and provide no human-understandable explanations, while other MLLM-based models often lack a detailed understanding of specific face identities. To facilitate the evaluation of our method, we built a comprehensive identity-aware benchmark called \\textbf{VIPBench} for personalized deepfake detection, involving the latest 7 face-swapping and 7 entire face synthesis techniques for generation. The code is available at https://github.com/KQL11/VIPGuard .",
+  "url": "https://arxiv.org/abs/2505.19582v2",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2505.10664",
+  "title": "CLIP Embeddings for AI-Generated Image Detection: A Few-Shot Study with Lightweight Classifier",
+  "authors": [
+   "Ziyang Ou"
+  ],
+  "published": "2025-05-15",
+  "updated": "2026-09-14",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ],
+  "abstract": "Verifying the authenticity of AI-generated images presents a growing challenge on social media platforms these days. While vision-language models (VLMs) like CLIP outdo in multimodal representation, their capacity for AI-generated image classification is underexplored due to the absence of such labels during the pre-training process. This work investigates whether CLIP embeddings inherently contain information indicative of AI generation. A proposed pipeline extracts visual embeddings using a frozen CLIP model, feeds its embeddings to lightweight networks, and fine-tunes only the final classifier. Experiments on the public CIFAKE benchmark show the performance reaches 95% accuracy without language reasoning. Few-shot adaptation to curated custom with 20% of the data results in performance to 85%. A closed-source baseline (Gemini-2.0) has the best zero-shot accuracy yet fails on specific styles. Notably, some specific image types, such as wide-angle photographs and oil paintings, pose significant challenges to classification. These results indicate previously unexplored difficulties in classifying certain types of AI-generated images, revealing new and more specific questions in this domain that are worth further investigation.",
+  "url": "https://arxiv.org/abs/2505.10664v2",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2505.02013",
+  "title": "MLLM-Enhanced Face Forgery Detection: A Vision-Language Fusion Solution",
+  "authors": [
+   "Siran Peng",
+   "Zipei Wang",
+   "Li Gao",
+   "Xiangyu Zhu",
+   "Tianshuo Zhang",
+   "Ajian Liu",
+   "Haoyuan Zhang",
+   "Zhen Lei"
+  ],
+  "published": "2025-05-04",
+  "updated": "2025-05-04",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Reliable face forgery detection algorithms are crucial for countering the growing threat of deepfake-driven disinformation. Previous research has demonstrated the potential of Multimodal Large Language Models (MLLMs) in identifying manipulated faces. However, existing methods typically depend on either the Large Language Model (LLM) alone or an external detector to generate classification results, which often leads to sub-optimal integration of visual and textual modalities. In this paper, we propose VLF-FFD, a novel Vision-Language Fusion solution for MLLM-enhanced Face Forgery Detection. Our key contributions are twofold. First, we present EFF++, a frame-level, explainability-driven extension of the widely used FaceForensics++ (FF++) dataset. In EFF++, each manipulated video frame is paired with a textual annotation that describes both the forgery artifacts and the specific manipulation technique applied, enabling more effective and informative MLLM training. Second, we design a Vision-Language Fusion Network (VLF-Net) that promotes bidirectional interaction between visual and textual features, supported by a three-stage training pipeline to fully leverage its potential. VLF-FFD achieves state-of-the-art (SOTA) performance in both cross-dataset and intra-dataset evaluations, underscoring its exceptional effectiveness in face forgery detection.",
+  "url": "https://arxiv.org/abs/2505.02013v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2504.07198",
+  "title": "Face-LLaVA: Facial Expression and Attribute Understanding through Instruction Tuning",
+  "authors": [
+   "Ashutosh Chaubey",
+   "Xulang Guan",
+   "Mohammad Soleymani"
+  ],
+  "published": "2025-04-09",
+  "updated": "2025-04-09",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.HC"
+  ],
+  "abstract": "The human face plays a central role in social communication, necessitating the use of performant computer vision tools for human-centered applications. We propose Face-LLaVA, a multimodal large language model for face-centered, in-context learning, including facial expression and attribute recognition. Additionally, Face-LLaVA is able to generate natural language descriptions that can be used for reasoning. Leveraging existing visual databases, we first developed FaceInstruct-1M, a face-centered database for instruction tuning MLLMs for face processing. We then developed a novel face-specific visual encoder powered by Face-Region Guided Cross-Attention that integrates face geometry with local visual features. We evaluated the proposed method across nine different datasets and five different face processing tasks, including facial expression recognition, action unit detection, facial attribute detection, age estimation and deepfake detection. Face-LLaVA achieves superior results compared to existing open-source MLLMs and competitive performance compared to commercial solutions. Our model output also receives a higher reasoning rating by GPT under a zero-shot setting across all the tasks. Both our dataset and model wil be released at https://face-llava.github.io to support future advancements in social AI and foundational vision-language research.",
+  "url": "https://arxiv.org/abs/2504.07198v1",
+  "query": "all:\"multimodal large language model\" AND all:deepfake"
+ },
+ {
+  "id": "2503.18812",
+  "title": "SKDU at De-Factify 4.0: Vision Transformer with Data Augmentation for AI-Generated Image Detection",
+  "authors": [
+   "Shrikant Malviya",
+   "Neelanjan Bhowmik",
+   "Stamos Katsigiannis"
+  ],
+  "published": "2025-03-24",
+  "updated": "2025-03-24",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The aim of this work is to explore the potential of pre-trained vision-language models, e.g. Vision Transformers (ViT), enhanced with advanced data augmentation strategies for the detection of AI-generated images. Our approach leverages a fine-tuned ViT model trained on the Defactify-4.0 dataset, which includes images generated by state-of-the-art models such as Stable Diffusion 2.1, Stable Diffusion XL, Stable Diffusion 3, DALL-E 3, and MidJourney. We employ perturbation techniques like flipping, rotation, Gaussian noise injection, and JPEG compression during training to improve model robustness and generalisation. The experimental results demonstrate that our ViT-based pipeline achieves state-of-the-art performance, significantly outperforming competing methods on both validation and test datasets.",
+  "url": "https://arxiv.org/abs/2503.18812v1",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2404.04883",
+  "title": "Mixture of Low-rank Experts for Transferable AI-Generated Image Detection",
+  "authors": [
+   "Zihan Liu",
+   "Hanyi Wang",
+   "Yaoyu Kang",
+   "Shilin Wang"
+  ],
+  "published": "2024-04-07",
+  "updated": "2024-04-07",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "Generative models have shown a giant leap in synthesizing photo-realistic images with minimal expertise, sparking concerns about the authenticity of online information. This study aims to develop a universal AI-generated image detector capable of identifying images from diverse sources. Existing methods struggle to generalize across unseen generative models when provided with limited sample sources. Inspired by the zero-shot transferability of pre-trained vision-language models, we seek to harness the nontrivial visual-world knowledge and descriptive proficiency of CLIP-ViT to generalize over unknown domains. This paper presents a novel parameter-efficient fine-tuning approach, mixture of low-rank experts, to fully exploit CLIP-ViT's potential while preserving knowledge and expanding capacity for transferable detection. We adapt only the MLP layers of deeper ViT blocks via an integration of shared and separate LoRAs within an MoE-based structure. Extensive experiments on public benchmarks show that our method achieves superiority over state-of-the-art approaches in cross-generator generalization and robustness to perturbations. Remarkably, our best-performing ViT-L/14 variant requires training only 0.08% of its parameters to surpass the leading baseline by +3.64% mAP and +12.72% avg.Acc across unseen diffusion and autoregressive models. This even outperforms the baseline with just 0.28% of the training data. Our code and pre-trained models will be available at https://github.com/zhliuworks/CLIPMoLE.",
+  "url": "https://arxiv.org/abs/2404.04883v1",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2312.00195",
+  "title": "Raising the Bar of AI-generated Image Detection with CLIP",
+  "authors": [
+   "Davide Cozzolino",
+   "Giovanni Poggi",
+   "Riccardo Corvi",
+   "Matthias Nießner",
+   "Luisa Verdoliva"
+  ],
+  "published": "2023-11-30",
+  "updated": "2024-04-29",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "The aim of this work is to explore the potential of pre-trained vision-language models (VLMs) for universal detection of AI-generated images. We develop a lightweight detection strategy based on CLIP features and study its performance in a wide variety of challenging scenarios. We find that, contrary to previous beliefs, it is neither necessary nor convenient to use a large domain-specific dataset for training. On the contrary, by using only a handful of example images from a single generative model, a CLIP-based detector exhibits surprising generalization ability and high robustness across different architectures, including recent commercial tools such as Dalle-3, Midjourney v5, and Firefly. We match the state-of-the-art (SoTA) on in-distribution data and significantly improve upon it in terms of generalization to out-of-distribution data (+6% AUC) and robustness to impaired/laundered data (+13%). Our project is available at https://grip-unina.github.io/ClipBased-SyntheticImageDetection/",
+  "url": "https://arxiv.org/abs/2312.00195v2",
+  "query": "all:\"vision-language model\" AND all:\"generated image detection\""
+ },
+ {
+  "id": "2303.14126",
+  "title": "CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images",
+  "authors": [
+   "Jordan J. Bird",
+   "Ahmad Lotfi"
+  ],
+  "published": "2023-03-24",
+  "updated": "2023-03-24",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.LG"
+  ],
+  "abstract": "Recent technological advances in synthetic data have enabled the generation of images with such high quality that human beings cannot tell the difference between real-life photographs and Artificial Intelligence (AI) generated images. Given the critical necessity of data reliability and authentication, this article proposes to enhance our ability to recognise AI-generated images through computer vision. Initially, a synthetic dataset is generated that mirrors the ten classes of the already available CIFAR-10 dataset with latent diffusion which provides a contrasting set of images for comparison to real photographs. The model is capable of generating complex visual attributes, such as photorealistic reflections in water. The two sets of data present as a binary classification problem with regard to whether the photograph is real or generated by AI. This study then proposes the use of a Convolutional Neural Network (CNN) to classify the images into two categories; Real or Fake. Following hyperparameter tuning and the training of 36 individual network topologies, the optimal approach could correctly classify the images with 92.98% accuracy. Finally, this study implements explainable AI via Gradient Class Activation Mapping to explore which features within the images are useful for classification. Interpretation reveals interesting concepts within the image, in particular, noting that the actual entity itself does not hold useful information for classification; instead, the model focuses on small visual imperfections in the background of the images. The complete dataset engineered for this study, referred to as the CIFAKE dataset, is made publicly available to the research community for future work.",
+  "url": "https://arxiv.org/abs/2303.14126v1",
+  "query": "ti:CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images"
+ },
+ {
+  "id": "2302.10174",
+  "title": "Towards Universal Fake Image Detectors that Generalize Across Generative Models",
+  "authors": [
+   "Utkarsh Ojha",
+   "Yu-Heng Li",
+   "Yong-Jae Lee"
+  ],
+  "published": "2023-01-01",
+  "updated": "2023-01-01",
+  "primary": "Computer Vision and Pattern Recognition",
+  "categories": [
+   "Computer Vision and Pattern Recognition"
+  ],
+  "abstract": "With generative models proliferating at a rapid rate, there is a growing need for general purpose fake image detectors. In this work, we first show that the existing paradigm, which consists of training a deep network for real-vs-fake classification, fails to detect fake images from newer breeds of generative models when trained to detect GAN fake images. Upon analysis, we find that the resulting classifier is asymmetrically tuned to detect patterns that make an image fake. The real class becomes a ‘sink’ class holding anything that is not fake, including generated images from models not accessible during training. Building upon this discovery, we propose to perform real-vs-fake classification without learning; i.e., using a feature space not explicitly trained to distinguish real from fake images. We use nearest neighbor and linear probing as instantiations of this idea. When given access to the feature space of a large pretrained vision-language model, the very simple baseline of nearest neighbor classification has surprisingly good generalization ability in detecting fake images from a wide variety of generative models; e.g., it improves upon the SoTA [50] by +15.07 mAP and +25.",
+  "url": "https://arxiv.org/abs/2302.10174",
+  "query": "semantic-scholar"
+ },
+ {
+  "id": "2104.02984",
+  "title": "[RE] CNN-generated images are surprisingly easy to spot...for now",
+  "authors": [
+   "Joel Frank",
+   "Thorsten Holz"
+  ],
+  "published": "2021-04-07",
+  "updated": "2021-04-07",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "This work evaluates the reproducibility of the paper \"CNN-generated images are surprisingly easy to spot... for now\" by Wang et al. published at CVPR 2020. The paper addresses the challenge of detecting CNN-generated imagery, which has reached the potential to even fool humans. The authors propose two methods which help an image classifier to generalize from being trained on one specific CNN to detecting imagery produced by unseen architectures, training methods, or data sets. The paper proposes two methods to help a classifier generalize: (i) utilizing different kinds of data augmentations and (ii) using a diverse data set. This report focuses on assessing if these techniques indeed help the generalization process. Furthermore, we perform additional experiments to study the limitations of the proposed techniques.",
+  "url": "https://arxiv.org/abs/2104.02984v1",
+  "query": "ti:CNN-Generated Images Are Surprisingly Easy to Spot"
+ },
+ {
+  "id": "1912.11035",
+  "title": "CNN-generated images are surprisingly easy to spot... for now",
+  "authors": [
+   "Sheng-Yu Wang",
+   "Oliver Wang",
+   "Richard Zhang",
+   "Andrew Owens",
+   "Alexei A. Efros"
+  ],
+  "published": "2019-12-23",
+  "updated": "2020-04-04",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ],
+  "abstract": "In this work we ask whether it is possible to create a \"universal\" detector for telling apart real images from these generated by a CNN, regardless of architecture or dataset used. To test this, we collect a dataset consisting of fake images generated by 11 different CNN-based image generator models, chosen to span the space of commonly used architectures today (ProGAN, StyleGAN, BigGAN, CycleGAN, StarGAN, GauGAN, DeepFakes, cascaded refinement networks, implicit maximum likelihood estimation, second-order attention super-resolution, seeing-in-the-dark). We demonstrate that, with careful pre- and post-processing and data augmentation, a standard image classifier trained on only one specific CNN generator (ProGAN) is able to generalize surprisingly well to unseen architectures, datasets, and training methods (including the just released StyleGAN2). Our findings suggest the intriguing possibility that today's CNN-generated images share some common systematic flaws, preventing them from achieving realistic image synthesis. Code and pre-trained networks are available at https://peterwang512.github.io/CNNDetection/ .",
+  "url": "https://arxiv.org/abs/1912.11035v2",
+  "query": "ti:CNN-Generated Images Are Surprisingly Easy to Spot"
+ }
+]

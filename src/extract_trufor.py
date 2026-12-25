@@ -1,6 +1,7 @@
 
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -17,8 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 DATASET_DIR = ROOT / "data" / "dataset"
 
+# Каталог с исходниками и весами TruFor. По умолчанию ожидается на уровне
+# репозитория (third_party/TruFor); можно переопределить переменной TRUFOR_DIR.
 TRUFOR_DIR = Path(
-    r"D:\Projects\TruFor\test_docker"
+    os.environ.get("TRUFOR_DIR", ROOT / "third_party" / "TruFor")
 )
 
 TRUFOR_SRC = TRUFOR_DIR / "src"

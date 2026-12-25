@@ -96,7 +96,6 @@ requirements.txt              зависимости (pip install -r requirement
 
 ```bash
 bash tools/build_pdf.sh      # → article.pdf  (нужен tectonic или xelatex)
-bash tools/export_docx.sh    # → Статья_Залялиева_ИИ.docx
 .venv/bin/python tools/check_article.py   # проверка по чек-листу рецензента
 ```
 

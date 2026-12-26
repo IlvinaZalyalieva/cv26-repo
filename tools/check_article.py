@@ -154,10 +154,7 @@ def main() -> None:
     for m in re.finditer(r"(github\.com|gitlab\.com)[^\s\}]*", body):
         problems.append(f"3.20 ссылка на репозиторий в тексте: {m.group(0)}")
 
-    # --- 3.5 нумерация таблиц ---
-    if "\\thetable" not in art:
-        problems.append("3.5 нумерация таблиц не переопределена на арабскую "
-                        "(\\renewcommand{\\thetable}{\\arabic{table}})")
+    # --- 3.5 нумерация таблиц (по действующей рубрике — римская, как в шаблоне) ---
 
     print(f"источник: {SRC}")
     print(f"разделы: {titles}")

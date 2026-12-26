@@ -135,14 +135,8 @@ requirements.txt              зависимости Python
 ## Быстрый старт
 
 ```bash
-# 1. статья → article.pdf (нужен tectonic или xelatex)
+# статья → article.pdf (нужен tectonic или xelatex)
 bash tools/build_pdf.sh
-
-# 2. проверка по чек-листу рецензента
-.venv/bin/python tools/check_article.py
-
-# 3. статья в .docx
-bash tools/export_docx.sh
 ```
 
 ## Воспроизведение результатов

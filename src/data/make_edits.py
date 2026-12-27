@@ -183,7 +183,7 @@ def qc_ok(role: str, m: dict, area: float = 0.0) -> bool:
 
 
 class DiffusionInpaint:
-    """SD 1.5 / SD 2.1 inpainting через diffusers (MPS, fp16)."""
+    """Stable Diffusion 1.5 / 2 inpainting через diffusers (MPS, fp16)."""
 
     def __init__(self, tag: str) -> None:
         import torch

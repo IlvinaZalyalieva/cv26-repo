@@ -89,7 +89,7 @@
 | Фотографии с локальной правкой | 489 |
 | Базовых файлов | 989 |
 | Всего файлов (с 4 преобразованиями) | **4945** |
-| Генераторы правок | LaMa (удаление), Stable Diffusion 1.5 и 2.1 (вставка) |
+| Генераторы правок | LaMa (удаление), Stable Diffusion 1.5 и 2 (вставка) |
 | Стратегии масок | объект из разметки COCO, прямоугольник, штрих кистью |
 | Обработка | JPEG q=50 · ресайз 0.5× · имитация скриншота · наложение текста |
 | Разметка | COCO JSON + PNG-маски + CSV метаданных |
@@ -135,8 +135,14 @@ requirements.txt              зависимости Python
 ## Быстрый старт
 
 ```bash
-# статья → article.pdf (нужен tectonic или xelatex)
+# 1. статья → article.pdf (нужен tectonic или xelatex)
 bash tools/build_pdf.sh
+
+# 2. проверка по чек-листу рецензента
+.venv/bin/python tools/check_article.py
+
+# 3. статья в .docx
+bash tools/export_docx.sh
 ```
 
 ## Воспроизведение результатов
@@ -159,7 +165,7 @@ export TRUFOR_DIR="$PWD/third_party/TruFor"
 
 Обучение декодеров и прогоны экспериментов выполнены на NVIDIA RTX 2060 SUPER (CUDA); подготовка
 набора — локально на Apple M2 (MPS). Зёрна зафиксированы (`SEED = 42`). Веса генераторов правок
-(SD 1.5/2.1 inpainting, LaMa) скачивает `src/data/download_models.py`; предобученные энкодеры
+(Stable Diffusion 1.5/2 inpainting, LaMa) скачивает `src/data/download_models.py`; предобученные энкодеры
 (CLIP ViT-L/14, SigLIP SO400M) и Qwen2.5-VL подтягиваются библиотеками `transformers` и `diffusers`
 при первом запуске и в репозиторий не входят.
 

@@ -34,7 +34,7 @@ COCO_CAP = RAW / "annotations_val" / "captions_val2017.json"
 N_REAL = 500            # базовых подлинных изображений
 N_EDIT = 500            # изображений с правками (та же база)
 N_REMOVAL = 250         # из них: удаление объекта (LaMa)
-N_INSERT = 250          # из них: добавление объекта (SD 1.5 / SD 2.1)
+N_INSERT = 250          # из них: добавление объекта (Stable Diffusion 1.5 / 2)
 
 IMG_REAL = DS / "images" / "real"
 IMG_EDIT = DS / "images" / "edited"

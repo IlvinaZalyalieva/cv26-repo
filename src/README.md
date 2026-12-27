@@ -9,7 +9,7 @@ src/
     common.py                 константы, пути, SEED = 42, утилиты (маски, phash)
     download_models.py        загрузка локальных генераторов + weights/manifest.json
     prepare.py                отбор подлинников (COCO val2017), маски, план правок
-    make_edits.py             генерация правок: удаление (LaMa), вставка (SD 1.5 / 2.1)
+    make_edits.py             генерация правок: удаление (LaMa), вставка (Stable Diffusion 1.5 / 2)
     degrade.py                4 цепочки искажений канала распространения
     measure_difficulty.py     низкоуровневая заметность правки (страты трудности)
     rescue_edits.py           перепроверка готовых правок контролем качества

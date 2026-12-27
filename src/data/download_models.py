@@ -1,7 +1,9 @@
 """Загрузка локальных генеративных моделей (без коммерческих API).
 
   sd15  — SD 1.5 inpainting (sd-legacy/stable-diffusion-inpainting), fp16
-  sd2   — SD 2.1 inpainting (зеркало снятых с HF весов stabilityai), fp16
+  sd2   — Stable Diffusion 2 inpainting (stable-diffusion-2-inpainting: наследник
+          stable-diffusion-2-base, 512-inpainting-ema.ckpt; зеркало весов,
+          перенесённых автором в архив sd-legacy), fp16
   lama  — big-lama (TorchScript, feed-forward inpainting без текстовой подсказки)
 
 Запуск:  .venv/bin/python src/data/download_models.py
